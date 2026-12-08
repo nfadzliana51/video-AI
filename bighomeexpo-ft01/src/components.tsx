@@ -111,7 +111,9 @@ export const PointLabel: React.FC<{
   at: number;
   subAt?: number;
   top: number;
-}> = ({n, title, sub, at, subAt, top}) => {
+  titleSize?: number;
+  tag?: string;
+}> = ({n, title, sub, at, subAt, top, titleSize = 58, tag}) => {
   const p = usePop(at);
   const sp = useIn(subAt ?? at + 6, 8);
   return (
@@ -125,6 +127,26 @@ export const PointLabel: React.FC<{
         transform: `translateY(${(1 - p) * 40}px)`,
       }}
     >
+      {tag ? (
+        <div style={{marginBottom: 12}}>
+          <span
+            style={{
+              display: 'inline-block',
+              border: `3px solid ${C.yellow}`,
+              background: C.panel,
+              color: C.yellow,
+              fontFamily: FONT,
+              fontWeight: 800,
+              fontSize: 32,
+              letterSpacing: 3,
+              borderRadius: 999,
+              padding: '6px 22px',
+            }}
+          >
+            {tag}
+          </span>
+        </div>
+      ) : null}
       <div
         style={{
           display: 'inline-flex',
@@ -153,7 +175,7 @@ export const PointLabel: React.FC<{
         >
           {n}
         </div>
-        <T size={58}>{title}</T>
+        <T size={titleSize}>{title}</T>
       </div>
       {sub ? (
         <div style={{opacity: sp, marginTop: 14}}>
@@ -245,5 +267,18 @@ export const Sweep: React.FC<{at: number}> = ({at}) => {
         }}
       />
     </AbsoluteFill>
+  );
+};
+
+/* BIG HOME EXPO + Norhendi Cabinet logos on one row (same visual height), with a thin divider. */
+export const LogoRow: React.FC<{bheWidth: number; gap: number; style?: React.CSSProperties}> = ({bheWidth, gap, style}) => {
+  const bheH = (bheWidth * 124) / 325; // source logo 325x124
+  const norH = bheH * 0.8; // Norhendi crop 570x180, slightly shorter so both read at similar weight
+  return (
+    <div style={{display: 'flex', alignItems: 'center', gap, ...style}}>
+      <Img src={staticFile('brand/bighomeexpo_logo.png')} style={{width: bheWidth, height: bheH}} />
+      <div style={{width: 3, height: bheH * 0.8, background: 'rgba(255,255,255,0.45)', borderRadius: 2}} />
+      <Img src={staticFile('brand/norhendi_logo.png')} style={{height: norH, width: (norH * 570) / 180}} />
+    </div>
   );
 };

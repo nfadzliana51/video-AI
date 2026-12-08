@@ -1,26 +1,25 @@
 # BIG HOME EXPO — VGC-FT01 (Edit Footage · Fast Track)
 
-Status: **PREVIEW v01 — menunggu kelulusan. Belum final export.**
+Status: **PREVIEW v02 — menunggu kelulusan. Belum final export.** (v01 disimpan untuk perbandingan)
 
-- Preview: `out/preview_v01.mp4` (1080×1920, 25 fps, 35.2 s, H.264 + AAC)
+- Preview: `out/preview_v02.mp4` (1080×1920, 25 fps, 36.56 s, H.264 + AAC)
 - Objektif: Awareness–Edutainment · Audience: orang yang nak buat kabinet
 - Gaya: Point-by-Point Explainer (hybrid: footage expo + kad/diagram motion)
+- Brand: BIG HOME EXPO + Norhendi Cabinet (logo sebaris pada babak jambatan & kad akhir)
 
-## Flow (timeline output, bukan timecode footage asal)
+## Flow v02 (timeline output, bukan timecode footage asal)
 
 | Output | Babak | Sumber (timecode asal) | Teks atas skrin |
 |---|---|---|---|
-| 0.00–1.84 | Hook | IMG_8784 0.00–1.84 | NAK BUAT KABINET? |
-| 1.84–4.52 | Persoalan | IMG_8788 0.00–2.68 (punch-in pada pengunjung pegang kepala) | Tapi pening nak mula dari mana? |
-| 4.52–7.52 | Penerangan | Kad motion | Sebelum jumpa pembekal kabinet, sediakan 3 perkara ini |
-| 7.52–12.72 | Point 01 | Diagram ilustrasi (bertanda "ILUSTRASI") | Ukur ruang: panjang dinding → tinggi siling → tingkap, plug & paip air |
-| 12.72–17.92 | Point 02 | IMG_8787 0.20–5.40 (zoom ke kalkulator/tangan, kemudian zoom out) | Tetapkan bajet: tahu julat bajet sebelum pilih design |
-| 17.92–21.84 | Point 03 | IMG_8783 0.00–3.92 | Tanya soalan betul: Material · Kemasan · Tempoh siap |
-| 21.84–25.76 | Contoh / jambatan | IMG_8785 0.00–3.92 | Bawa 3 perkara ni ke BIG HOME EXPO (logo) |
-| 25.76–28.56 | Takeaway | Kad motion | Datang bersedia, bincang lebih yakin. |
-| 28.56–35.20 | Info event + CTA | Latar IMG_8784 kabur | 18–20 Disember 2026 (Jumaat–Ahad) · 11 pagi–9 malam · Setia City Convention Centre (SCCC) · Ballroom · "Jumpa anda di sana!" (CTA SEMENTARA) |
-
-Semua 5 klip digunakan sepenuhnya (jumlah footage ~17.9 s); kad motion mengisi baki untuk capai 30–40 s.
+| 0.00–3.20 | Hook | IMG_8757 0.00–3.20 (booth Norhendi) | NAK BUAT KABINET? |
+| 3.20–5.88 | Persoalan | IMG_8788 0.00–2.68 (punch-in) | Tapi pening nak mula dari mana? |
+| 5.88–8.88 | Penerangan | Kad motion | Sebelum datang ke expo, pastikan bawa ini: 01 Ukuran ruang / floor plan · 02 Design yang anda minat (EXTRA) |
+| 8.88–14.08 | Point 01 | Diagram ilustrasi | Ukuran ruang (atau bawa terus floor plan rumah): panjang dinding → tinggi siling → tingkap, plug & paip air |
+| 14.08–19.28 | Point 02 (EXTRA) | IMG_8787 0.20–5.40 | Design yang anda minat — gambar atau screenshot pun boleh |
+| 19.28–23.20 | Kenapa | IMG_8783 0.00–3.92 | Kenapa perlu bawa? Senang terangkan ruang & citarasa anda |
+| 23.20–27.12 | Jambatan | IMG_8785 0.00–3.92 | Bawa semua ni ke [BIG HOME EXPO | Norhendi Cabinet] |
+| 27.12–29.92 | Takeaway | Kad motion | Datang bersedia, bincang lebih yakin. |
+| 29.92–36.56 | Info event + CTA | Latar IMG_8784 kabur | Logo sebaris · 18–20 Disember 2026 (Jumaat–Ahad) · 11 pagi–9 malam · Setia City Convention Centre (SCCC) · Ballroom · "Jumpa anda di sana!" (CTA SEMENTARA) |
 
 ## Struktur projek
 
@@ -42,7 +41,7 @@ npm install
 scripts/make_proxies.sh /folder/fail/MOV/asal   # proxy footage tidak disimpan dalam git
 npm run audio                                    # jika ubah timeline/cue
 npm run studio                                   # preview interaktif
-npm run render
+npm run render   # tukar nama output dalam package.json untuk versi baharu
 ```
 
 `remotion.config.ts` menunjuk ke Chromium headless pada mesin cloud ini; buang baris `setBrowserExecutable` jika render di komputer lain.

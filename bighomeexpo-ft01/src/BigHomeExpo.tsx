@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame}
 import './fonts';
 import tl from './timeline.json';
 import {C, SAFE} from './theme';
-import {Cam, CardBG, Chip, Footage, Logo, PointLabel, Sweep, T, usePop, useIn, EASE} from './components';
+import {Cam, CardBG, Footage, LogoRow, PointLabel, Sweep, T, usePop, useIn, EASE} from './components';
 
 const seg = (id: string) => {
   const s = tl.segments.find((x) => x.id === id);
@@ -30,17 +30,18 @@ const Bar: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = 
 /* ---------------- S1 HOOK ---------------- */
 const S1: React.FC = () => {
   const s = seg('S1_hook');
-  const p = usePop(4);
+  const p = usePop(6);
   return (
     <AbsoluteFill>
-      <Cam kf={[{f: 0, s: 1, ax: 540, ay: 1100}, {f: s.dur, s: 1.08, ax: 540, ay: 1100}]}>
+      {/* clip already pans across the booth; only a gentle push anchored on the sign */}
+      <Cam kf={[{f: 0, s: 1, ax: 400, ay: 250}, {f: s.dur, s: 1.06, ax: 400, ay: 250}]}>
         <Footage clip={s.clip!} srcStart={s.srcStart!} />
       </Cam>
       <div
         style={{
           position: 'absolute',
           left: SAFE.left,
-          top: 300,
+          top: 560,
           opacity: Math.min(1, p * 1.4),
           transform: `translateY(${(1 - p) * 50}px)`,
         }}
@@ -99,7 +100,7 @@ const S2: React.FC = () => {
 };
 
 /* ---------------- S3 INTRO CARD ---------------- */
-const Row: React.FC<{n: string; label: string; at: number}> = ({n, label, at}) => {
+const Row: React.FC<{n: string; label: string; at: number; extra?: boolean}> = ({n, label, at, extra}) => {
   const p = usePop(at);
   return (
     <div
@@ -128,9 +129,25 @@ const Row: React.FC<{n: string; label: string; at: number}> = ({n, label, at}) =
           {n}
         </T>
       </div>
-      <T size={56} weight={800}>
+      <T size={50} weight={800}>
         {label}
       </T>
+      {extra ? (
+        <span
+          style={{
+            border: `3px solid ${C.yellow}`,
+            color: C.yellow,
+            fontFamily: 'IDisp',
+            fontWeight: 800,
+            fontSize: 26,
+            letterSpacing: 2,
+            borderRadius: 999,
+            padding: '4px 14px',
+          }}
+        >
+          EXTRA
+        </span>
+      ) : null}
     </div>
   );
 };
@@ -143,18 +160,17 @@ const S3: React.FC = () => {
       <CardBG glowY={30} />
       <div style={{position: 'absolute', left: SAFE.left + 8, top: 470, right: 1080 - SAFE.right}}>
         <T size={40} weight={800} color={C.yellow} style={{opacity: k, letterSpacing: 1}}>
-          SEBELUM JUMPA PEMBEKAL KABINET,
+          SEBELUM DATANG KE EXPO,
         </T>
         <div style={{opacity: Math.min(1, h * 1.4), transform: `translateY(${(1 - h) * 40}px)`, marginTop: 22}}>
-          <T size={112}>SEDIAKAN</T>
+          <T size={112}>PASTIKAN</T>
           <T size={112} color={C.yellow}>
-            3 PERKARA INI
+            BAWA INI
           </T>
         </div>
         <div style={{marginTop: 90}}>
-          <Row n="01" label="Ukur ruang" at={15} />
-          <Row n="02" label="Tetapkan bajet" at={27} />
-          <Row n="03" label="Tanya soalan betul" at={39} />
+          <Row n="01" label="Ukuran ruang / floor plan" at={15} />
+          <Row n="02" label="Design yang anda minat" at={27} extra />
         </div>
       </div>
     </AbsoluteFill>
@@ -295,7 +311,7 @@ const S4: React.FC = () => {
         style={{
           position: 'absolute',
           right: 1080 - SAFE.right,
-          top: 470,
+          top: 1530,
           opacity: tag * 0.8,
           fontFamily: 'IDisp',
           fontWeight: 600,
@@ -306,7 +322,7 @@ const S4: React.FC = () => {
       >
         ILUSTRASI
       </div>
-      <PointLabel n="01" title="UKUR RUANG" at={4} top={250} />
+      <PointLabel n="01" title="UKURAN RUANG" sub="atau bawa terus floor plan rumah" at={4} subAt={12} top={250} />
       <Caption from={STEP.len} to={STEP.height}>
         Panjang dinding
       </Caption>
@@ -320,12 +336,12 @@ const S4: React.FC = () => {
   );
 };
 
-/* ---------------- S5 POINT 02 — footage with calculator ---------------- */
+/* ---------------- S5 POINT 02 — design references (extra) ---------------- */
 const S5: React.FC = () => {
   const s = seg('S5_point02');
   return (
     <AbsoluteFill>
-      {/* overview -> ease into the calculator/hands on the counter -> hold -> zoom out */}
+      {/* overview -> ease into the brochures/hands on the counter -> hold -> zoom out */}
       <Cam
         kf={[
           {f: 0, s: 1, ax: 430, ay: 1080},
@@ -337,25 +353,29 @@ const S5: React.FC = () => {
       >
         <Footage clip={s.clip!} srcStart={s.srcStart!} />
       </Cam>
-      <PointLabel n="02" title="TETAPKAN BAJET" sub="Tahu julat bajet sebelum pilih design" at={8} subAt={16} top={1330} />
+      <PointLabel
+        n="02"
+        tag="EXTRA"
+        title="DESIGN YANG ANDA MINAT"
+        titleSize={48}
+        sub="Gambar atau screenshot pun boleh"
+        at={8}
+        subAt={16}
+        top={1280}
+      />
     </AbsoluteFill>
   );
 };
 
-/* ---------------- S6 POINT 03 — consultation footage ---------------- */
+/* ---------------- S6 WHY — consultation footage ---------------- */
 const S6: React.FC = () => {
-  const s = seg('S6_point03');
+  const s = seg('S6_why');
   return (
     <AbsoluteFill>
       <Cam kf={[{f: 0, s: 1, ax: 640, ay: 760}, {f: 22, s: 1.12, ax: 640, ay: 760}]}>
         <Footage clip={s.clip!} srcStart={s.srcStart!} />
       </Cam>
-      <PointLabel n="03" title="TANYA SOALAN BETUL" at={8} top={1270} />
-      <div style={{position: 'absolute', left: SAFE.left, top: 1420, width: SAFE.right - SAFE.left}}>
-        <Chip at={28}>Material</Chip>
-        <Chip at={42}>Kemasan</Chip>
-        <Chip at={56}>Tempoh siap</Chip>
-      </div>
+      <PointLabel n="?" title="KENAPA PERLU BAWA?" sub="Senang terangkan ruang & citarasa anda" at={8} subAt={18} top={1300} />
     </AbsoluteFill>
   );
 };
@@ -378,9 +398,9 @@ const S7: React.FC = () => {
       >
         <div style={{background: C.panel, borderRadius: 26, padding: '26px 34px 30px'}}>
           <T size={56} weight={800}>
-            Bawa 3 perkara ni ke
+            Bawa semua ni ke
           </T>
-          <Logo width={430} style={{marginTop: 18, display: 'block'}} />
+          <LogoRow bheWidth={340} gap={34} style={{marginTop: 20}} />
         </div>
       </div>
     </AbsoluteFill>
@@ -433,7 +453,7 @@ const S9: React.FC = () => {
       <AbsoluteFill style={{background: 'rgba(14,15,17,0.35)'}} />
       <AbsoluteFill style={{alignItems: 'center', textAlign: 'center'}}>
         <div style={{marginTop: 330, transform: `scale(${0.8 + 0.2 * lp})`, opacity: Math.min(1, lp * 1.5)}}>
-          <Logo width={600} />
+          <LogoRow bheWidth={380} gap={44} />
         </div>
         <div style={{marginTop: 90}}>
           <Info at={14}>
@@ -481,7 +501,7 @@ const SCENES: Record<string, React.FC> = {
   S3_intro: S3,
   S4_point01: S4,
   S5_point02: S5,
-  S6_point03: S6,
+  S6_why: S6,
   S7_bridge: S7,
   S8_takeaway: S8,
   S9_endcard: S9,

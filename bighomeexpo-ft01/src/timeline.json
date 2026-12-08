@@ -1,25 +1,25 @@
 {
-  "_note": "Single source of truth for timing. Times in frames @ 25fps. Used by Remotion (src/*.tsx) and audio generator (scripts/make_audio.py). src = source-clip seconds (original footage timecode).",
+  "_note": "Single source of truth for timing. Times in frames @ 25fps. Used by Remotion (src/*.tsx) and audio generator (scripts/make_audio.py). src = source-clip seconds (original footage timecode). v02: S1 uses IMG_8757 (Norhendi booth), points = ukuran/floor plan + design (extra).",
   "fps": 25,
   "width": 1080,
   "height": 1920,
-  "durationInFrames": 880,
+  "durationInFrames": 914,
   "segments": [
-    {"id": "S1_hook",     "type": "footage", "clip": "IMG_8784", "from": 0,   "dur": 46,  "srcStart": 0.0},
-    {"id": "S2_question", "type": "footage", "clip": "IMG_8788", "from": 46,  "dur": 67,  "srcStart": 0.0},
-    {"id": "S3_intro",    "type": "card",                        "from": 113, "dur": 75},
-    {"id": "S4_point01",  "type": "card",                        "from": 188, "dur": 130},
-    {"id": "S5_point02",  "type": "footage", "clip": "IMG_8787", "from": 318, "dur": 130, "srcStart": 0.2},
-    {"id": "S6_point03",  "type": "footage", "clip": "IMG_8783", "from": 448, "dur": 98,  "srcStart": 0.0},
-    {"id": "S7_bridge",   "type": "footage", "clip": "IMG_8785", "from": 546, "dur": 98,  "srcStart": 0.0},
-    {"id": "S8_takeaway", "type": "card",                        "from": 644, "dur": 70},
-    {"id": "S9_endcard",  "type": "card",    "bgClip": "IMG_8784", "from": 714, "dur": 166}
+    {"id": "S1_hook",     "type": "footage", "clip": "IMG_8757", "from": 0,   "dur": 80,  "srcStart": 0.0},
+    {"id": "S2_question", "type": "footage", "clip": "IMG_8788", "from": 80,  "dur": 67,  "srcStart": 0.0},
+    {"id": "S3_intro",    "type": "card",                        "from": 147, "dur": 75},
+    {"id": "S4_point01",  "type": "card",                        "from": 222, "dur": 130},
+    {"id": "S5_point02",  "type": "footage", "clip": "IMG_8787", "from": 352, "dur": 130, "srcStart": 0.2},
+    {"id": "S6_why",      "type": "footage", "clip": "IMG_8783", "from": 482, "dur": 98,  "srcStart": 0.0},
+    {"id": "S7_bridge",   "type": "footage", "clip": "IMG_8785", "from": 580, "dur": 98,  "srcStart": 0.0},
+    {"id": "S8_takeaway", "type": "card",                        "from": 678, "dur": 70},
+    {"id": "S9_endcard",  "type": "card",    "bgClip": "IMG_8784", "from": 748, "dur": 166}
   ],
   "cues": {
-    "whoosh": [113, 188, 644, 714],
-    "pop":    [4, 52, 326, 456, 553],
-    "click":  [208, 236, 264, 476, 490, 504, 128, 140, 152],
-    "riser":  [{"start": 690, "end": 714}],
-    "impact": [716]
+    "whoosh": [147, 222, 678, 748],
+    "pop":    [6, 86, 360, 490, 587],
+    "click":  [162, 174, 242, 270, 298, 368],
+    "riser":  [{"start": 724, "end": 748}],
+    "impact": [750]
   }
 }
