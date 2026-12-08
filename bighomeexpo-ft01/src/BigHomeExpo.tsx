@@ -336,32 +336,124 @@ const S4: React.FC = () => {
   );
 };
 
-/* ---------------- S5 POINT 02 — design references (extra) ---------------- */
+/* ---------------- S5 POINT 02 — design references (extra): quick-cut + moodboard grid ---------------- */
+type Cut = {clip: string; srcStart: number; dur: number; blurTV?: boolean};
+type Tile = {clip: string; srcStart: number; pos: string; rate?: number};
+
+/* IMG_1589 shows a third-party TV broadcast on screen: blur only the TV screen.
+ * Box tracked by hand from frames at src 1.8/2.2/2.6/3.0 s (screen drifts left ~83 px/s in 1080 space). */
+const TVBlur: React.FC<{dur: number}> = ({dur}) => {
+  const f = useCurrentFrame();
+  const left = interpolate(f, [0, dur], [276, 196], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left,
+        top: 924,
+        width: 668,
+        height: 408,
+        backdropFilter: 'blur(34px)',
+        WebkitBackdropFilter: 'blur(34px)',
+        background: 'rgba(20,24,40,0.25)',
+        borderRadius: 10,
+      }}
+    />
+  );
+};
+
+const Heart: React.FC<{at: number}> = ({at}) => {
+  const p = usePop(at);
+  return (
+    <svg
+      width={54}
+      height={54}
+      viewBox="0 0 24 24"
+      style={{position: 'absolute', right: 14, top: 14, transform: `scale(${p})`, opacity: Math.min(1, p * 1.5)}}
+    >
+      <circle cx={12} cy={12} r={12} fill={C.yellow} />
+      <path
+        d="M12 18.2s-5.6-3.4-5.6-7.1A3 3 0 0 1 12 9.3a3 3 0 0 1 5.6 1.8c0 3.7-5.6 7.1-5.6 7.1z"
+        fill={C.ink}
+      />
+    </svg>
+  );
+};
+
+const GridTile: React.FC<{t: Tile; at: number; x: number; y: number; w: number; h: number}> = ({t, at, x, y, w, h}) => {
+  const p = usePop(at);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: x,
+        top: y,
+        width: w,
+        height: h,
+        borderRadius: 22,
+        overflow: 'hidden',
+        border: '4px solid rgba(255,255,255,0.9)',
+        boxShadow: '0 14px 40px rgba(0,0,0,0.45)',
+        opacity: Math.min(1, p * 1.5),
+        transform: `scale(${0.82 + 0.18 * p})`,
+      }}
+    >
+      <Footage
+        clip={t.clip}
+        srcStart={t.srcStart}
+        rate={t.rate ?? 1}
+        style={{width: w, height: h, objectFit: 'cover', objectPosition: t.pos}}
+      />
+      <Heart at={at + 6} />
+    </div>
+  );
+};
+
 const S5: React.FC = () => {
-  const s = seg('S5_point02');
+  const s = seg('S5_design') as unknown as {dur: number; cuts: Cut[]; grid: Tile[]; gridFrom: number};
+  let acc = 0;
+  const W = 436;
+  const H = 320;
+  const GAP = 24;
+  const X0 = SAFE.left + (SAFE.right - SAFE.left - (2 * W + GAP)) / 2;
+  const Y0 = 236;
   return (
     <AbsoluteFill>
-      {/* overview -> ease into the brochures/hands on the counter -> hold -> zoom out */}
-      <Cam
-        kf={[
-          {f: 0, s: 1, ax: 430, ay: 1080},
-          {f: 22, s: 1, ax: 430, ay: 1080},
-          {f: 34, s: 1.28, ax: 430, ay: 1080},
-          {f: 100, s: 1.28, ax: 430, ay: 1080},
-          {f: 112, s: 1, ax: 430, ay: 1080},
-        ]}
-      >
-        <Footage clip={s.clip!} srcStart={s.srcStart!} />
-      </Cam>
+      {/* quick cuts on the beat: one cabinet design per 2 beats */}
+      {s.cuts.map((c) => {
+        const from = acc;
+        acc += c.dur;
+        return (
+          <Sequence key={from} from={from} durationInFrames={c.dur}>
+            <Footage clip={c.clip} srcStart={c.srcStart} />
+            {c.blurTV ? <TVBlur dur={c.dur} /> : null}
+          </Sequence>
+        );
+      })}
+      {/* moodboard: many saved designs at once */}
+      <Sequence from={s.gridFrom} durationInFrames={s.dur - s.gridFrom}>
+        <CardBG glowY={40} />
+        {s.grid.map((t, i) => (
+          <GridTile
+            key={i}
+            t={t}
+            at={i * 4}
+            x={X0 + (i % 2) * (W + GAP)}
+            y={Y0 + Math.floor(i / 2) * (H + GAP)}
+            w={W}
+            h={H}
+          />
+        ))}
+      </Sequence>
       <PointLabel
         n="02"
         tag="EXTRA"
         title="DESIGN YANG ANDA MINAT"
         titleSize={48}
         sub="Gambar atau screenshot pun boleh"
-        at={8}
-        subAt={16}
-        top={1280}
+        at={4}
+        subAt={s.gridFrom + 10}
+        top={1300}
       />
     </AbsoluteFill>
   );
@@ -401,6 +493,20 @@ const S7: React.FC = () => {
             Bawa semua ni ke
           </T>
           <LogoRow bheWidth={340} gap={34} style={{marginTop: 20}} />
+          <div style={{marginTop: 18}}>
+            <span
+              style={{
+                display: 'inline-block',
+                background: C.yellow,
+                borderRadius: 14,
+                padding: '8px 22px',
+              }}
+            >
+              <T size={46} color={C.ink}>
+                BOOTH A57 &amp; A58
+              </T>
+            </span>
+          </div>
         </div>
       </div>
     </AbsoluteFill>
@@ -482,12 +588,15 @@ const S9: React.FC = () => {
             opacity: Math.min(1, cta * 1.4),
             transform: `scale(${0.85 + 0.15 * cta})`,
             background: C.yellow,
-            borderRadius: 999,
-            padding: '18px 44px',
+            borderRadius: 28,
+            padding: '16px 44px 20px',
           }}
         >
-          <T size={50} color={C.ink}>
-            Jumpa anda di sana!
+          <T size={34} weight={800} color={C.ink}>
+            Jumpa kami di
+          </T>
+          <T size={62} color={C.ink} style={{marginTop: 4}}>
+            BOOTH A57 &amp; A58
           </T>
         </div>
       </AbsoluteFill>
@@ -500,7 +609,7 @@ const SCENES: Record<string, React.FC> = {
   S2_question: S2,
   S3_intro: S3,
   S4_point01: S4,
-  S5_point02: S5,
+  S5_design: S5,
   S6_why: S6,
   S7_bridge: S7,
   S8_takeaway: S8,
@@ -517,7 +626,7 @@ export const BigHomeExpo: React.FC = () => (
         </Sequence>
       );
     })}
-    {tl.cues.whoosh.map((f) => (
+    {tl.cues.sweep.map((f) => (
       <Sweep key={f} at={f} />
     ))}
     <Audio src={staticFile('audio/mix.wav')} />

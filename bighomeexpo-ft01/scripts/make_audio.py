@@ -1,10 +1,11 @@
-"""Generate original music + SFX by code and mix with the footage's ambient sound.
+"""v03 audio: ORIGINAL event-style music only (no footage sound, no separate SFX).
 
-Reads src/timeline.json (same cue frames the visuals use), writes:
-  audio/stems/{music,sfx,ambient}.wav  (editable stems)
-  audio/mix_raw.wav                    (pre-loudness)
-  public/audio/mix.wav                 (normalised mix used by Remotion)
-Only numpy + ffmpeg are needed. No samples, no third-party music.
+Upbeat 125 BPM four-on-the-floor "expo / event" groove generated with numpy:
+kick, claps, open hats, offbeat bass, bright chord stabs, 16th pluck arp,
+sidechain pump, crashes on section starts, breakdown + riser into a drop on the end card.
+Timing comes from src/timeline.json (music.gridOriginFrame, cues), the same file the visuals use.
+
+Writes: audio/stems/music.wav, audio/mix_raw.wav, public/audio/mix.wav (-14 LUFS, TP <= -1.5 dBTP)
 """
 import json
 import subprocess
@@ -19,21 +20,23 @@ SR = 48000
 FPS = TL["fps"]
 DUR = TL["durationInFrames"] / FPS
 N = int(round(DUR * SR))
-rng = np.random.default_rng(7)
+rng = np.random.default_rng(11)
 
-
-def sec(f):
-    return f / FPS
-
-
-def seg(i):
-    return next(s for s in TL["segments"] if s["id"] == i)
+BPM = TL["music"]["bpm"]
+BEAT = 60 / BPM
+BAR = 4 * BEAT
+STEP = BEAT / 4  # 16th
+ORIGIN = TL["music"]["gridOriginFrame"] / FPS  # a bar line sits here (start of design montage)
+cues = TL["cues"]
+BD0 = cues["breakdown"]["start"] / FPS
+BD1 = cues["breakdown"]["end"] / FPS
+DROP = cues["drop"] / FPS
+END_FADE = DUR - 1.4
 
 
 def write_wav(path, x):
     path.parent.mkdir(parents=True, exist_ok=True)
-    x = np.clip(x, -1, 1)
-    pcm = (x * 32767).astype("<i2")
+    pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
     with wave.open(str(path), "wb") as w:
         w.setnchannels(2)
         w.setsampwidth(2)
@@ -41,171 +44,188 @@ def write_wav(path, x):
         w.writeframes(pcm.reshape(-1).tobytes())
 
 
-def add(buf, t, sig, gain=1.0):
+def add(buf, t, sig, gain=1.0, pan=0.0):
     i = int(round(t * SR))
-    if i >= len(buf):
-        return
     if sig.ndim == 1:
-        sig = np.stack([sig, sig], 1)
-    j = min(len(buf), i + len(sig))
+        l, r = np.sqrt(0.5 * (1 - pan)), np.sqrt(0.5 * (1 + pan))
+        sig = np.stack([sig * l * 1.414, sig * r * 1.414], 1)
     if i < 0:
         sig = sig[-i:]
         i = 0
+    if i >= len(buf):
+        return
+    j = min(len(buf), i + len(sig))
     buf[i:j] += sig[: j - i] * gain
 
 
-def env(n, a=0.005, d=0.2):
+def env(n, a=0.003, d=0.2):
     t = np.arange(n) / SR
     return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / d)
 
 
 def band_noise(n, lo, hi):
-    """White noise band-limited with an FFT mask (no scipy needed)."""
-    x = rng.standard_normal(n)
-    X = np.fft.rfft(x)
+    X = np.fft.rfft(rng.standard_normal(n))
     f = np.fft.rfftfreq(n, 1 / SR)
     X[(f < lo) | (f > hi)] = 0
     y = np.fft.irfft(X, n)
     return y / (np.abs(y).max() + 1e-9)
 
 
-def note_hz(m):
+def hz(m):
     return 440.0 * 2 ** ((m - 69) / 12)
 
 
-# ---------------- MUSIC (original, 120 BPM) ----------------
-BPM = 120
-BEAT = 60 / BPM
-music = np.zeros((N, 2))
-
-S3 = sec(seg("S3_intro")["from"])        # groove starts on first card
-S8 = sec(seg("S8_takeaway")["from"])     # strip down for takeaway
-S9 = sec(seg("S9_endcard")["from"])      # full groove on end card
-END_FADE = DUR - 1.6
-
-# A-minor-ish loop: Am  F  C  G  (one bar each)
-chords = [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]]
-roots = [45, 41, 36, 43]
-
-
-def pad_tone(freqs, n):
+def saw(freq, n, harmonics=10, bright=1.0):
     t = np.arange(n) / SR
     y = np.zeros(n)
-    for fq in freqs:
-        for k, amp in [(1, 1.0), (2, 0.35), (3, 0.15), (4, 0.06)]:
-            for det in (-0.12, 0.12):
-                y += amp * np.sin(2 * np.pi * fq * k * (1 + det / 100) * t + rng.uniform(0, 6.28))
-    a = np.minimum(1, t / 0.25) * np.minimum(1, (n / SR - t) / 0.3)
-    return y * a / (len(freqs) * 3)
+    for k in range(1, harmonics + 1):
+        if freq * k > 15000:
+            break
+        y += np.sin(2 * np.pi * freq * k * t) / (k ** (1.0 / bright))
+    return y
 
 
-bar = 4 * BEAT
-nbars = int(np.ceil(DUR / bar))
-for b in range(nbars):
-    t0 = b * bar
-    c = chords[b % 4]
-    n = int(bar * SR)
-    p = pad_tone([note_hz(m) for m in c], n)
-    add(music, t0, p, 0.10)
+# Sections (in seconds)
+def section(t):
+    if t >= END_FADE:
+        return "outro"
+    if t >= DROP:
+        return "drop"
+    if t >= BD0:
+        return "breakdown"
+    S3 = TL["segments"][2]["from"] / FPS
+    if t >= S3:
+        return "main"
+    return "intro"
 
-# beats
-kick_n = int(0.35 * SR)
+
+# Major, festive loop: F  C  Dm  Bb  (I-V-vi-IV in F) — generic progression, original voicing/patterns
+chords = [[65, 69, 72], [60, 64, 67, 72], [62, 65, 69], [58, 62, 65, 70]]
+roots = [41, 36, 38, 34]
+
+music = np.zeros((N, 2))
+pads = np.zeros((N, 2))  # pumped by sidechain
+
+# grid: beats from before 0 so ORIGIN lands on a bar line
+first_bar = ORIGIN - np.ceil(ORIGIN / BAR) * BAR
+nbars = int(np.ceil((DUR - first_bar) / BAR)) + 1
+
+kick_n = int(0.32 * SR)
 tk = np.arange(kick_n) / SR
-kick = np.sin(2 * np.pi * np.cumsum(45 + 75 * np.exp(-tk / 0.04)) / SR) * env(kick_n, 0.002, 0.12)
-hat = band_noise(int(0.05 * SR), 7000, 16000) * env(int(0.05 * SR), 0.001, 0.012)
-clap = band_noise(int(0.18 * SR), 900, 5000) * env(int(0.18 * SR), 0.002, 0.05)
+KICK = np.sin(2 * np.pi * np.cumsum(48 + 110 * np.exp(-tk / 0.03)) / SR) * env(kick_n, 0.001, 0.11)
+KICK += band_noise(kick_n, 2000, 6000) * env(kick_n, 0.0005, 0.004) * 0.3
+CLAP = band_noise(int(0.2 * SR), 900, 6000) * env(int(0.2 * SR), 0.001, 0.06)
+OHAT = band_noise(int(0.12 * SR), 6000, 16000) * env(int(0.12 * SR), 0.001, 0.045)
+CHAT = band_noise(int(0.04 * SR), 8000, 16000) * env(int(0.04 * SR), 0.0005, 0.010)
 
-nbeats = int(DUR / BEAT) + 1
-for i in range(nbeats):
-    t = i * BEAT
-    full = (S3 <= t < S8) or (t >= S9 and t < END_FADE)
-    # hats throughout (lighter during hook), off-beat 8ths
-    add(music, t + BEAT / 2, hat, 0.10 if full else 0.06)
-    if full:
-        add(music, t, kick, 0.55)
-        if i % 2 == 1:
-            add(music, t, clap, 0.16)
-    # bass: root 8th plucks when groove is on
-    if full:
-        r = roots[int(t // bar) % 4]
-        for h in (0, BEAT / 2):
-            bn = int(0.22 * SR)
+kick_times = []
+for b in range(nbars):
+    t_bar = first_bar + b * BAR
+    ci = (b % 4)
+    for beat in range(4):
+        t = t_bar + beat * BEAT
+        if t < -BEAT or t > DUR:
+            continue
+        sec = section(t)
+        if sec in ("main", "drop", "intro") and t >= 0:
+            if sec != "intro" or beat in (0, 2):  # intro: half-time kick under the hook
+                add(music, t, KICK, 0.62)
+                kick_times.append(t)
+            if sec != "intro" and beat in (1, 3):
+                add(music, t, CLAP, 0.20, pan=0.05)
+            add(music, t + BEAT / 2, OHAT, 0.14 if sec != "intro" else 0.09, pan=0.25)
+            for q in (1, 3):
+                add(music, t + q * STEP, CHAT, 0.06, pan=-0.3)
+        if sec == "breakdown":
+            # claps roll faster towards the drop
+            if beat in (1, 3):
+                add(music, t, CLAP, 0.10)
+        # offbeat bass
+        if sec in ("main", "drop") and t >= 0:
+            bn = int(BEAT / 2 * 0.9 * SR)
             tb = np.arange(bn) / SR
-            bs = (np.sin(2 * np.pi * note_hz(r) * tb) + 0.3 * np.sin(2 * np.pi * note_hz(r) * 2 * tb)) * env(bn, 0.004, 0.12)
-            add(music, t + h, bs, 0.28)
+            r = hz(roots[ci])
+            bs = (np.sin(2 * np.pi * r * tb) + 0.35 * np.sin(2 * np.pi * 2 * r * tb) + 0.12 * saw(r, bn, 6)) * env(bn, 0.004, 0.16)
+            add(music, t + BEAT / 2, bs, 0.30)
+    # chord stabs: syncopated 16ths (0, 3, 6, 10, 12) per bar
+    for st in (0, 3, 6, 10, 12):
+        t = t_bar + st * STEP
+        if t < 0 or t > DUR:
+            continue
+        sec = section(t)
+        if sec in ("main", "drop"):
+            n = int(0.16 * SR)
+            y = sum(saw(hz(m), n, 12, 1.2) for m in chords[ci]) / len(chords[ci])
+            add(music, t, y * env(n, 0.002, 0.07), 0.16, pan=(-0.2 if st % 2 else 0.2))
+    # 16th pluck arp (main + drop)
+    arp = chords[ci] + [chords[ci][0] + 12]
+    for st in range(16):
+        t = t_bar + st * STEP
+        if t < 0 or t > DUR:
+            continue
+        sec = section(t)
+        if sec in ("main", "drop", "breakdown"):
+            n = int(STEP * 0.95 * SR)
+            m = arp[st % len(arp)] + 12
+            y = saw(hz(m), n, 5, 0.8) * env(n, 0.001, 0.05)
+            add(music, t, y, 0.05 if sec != "breakdown" else 0.035, pan=(0.35 if st % 2 else -0.35))
+    # warm pad every bar (all sections), pumped later
+    n = int(BAR * SR)
+    tp = np.arange(n) / SR
+    pad = np.zeros(n)
+    for m in chords[ci]:
+        for det in (-0.15, 0.15):
+            pad += saw(hz(m) * (1 + det / 100), n, 6, 0.7)
+    pad *= np.minimum(1, tp / 0.08) * np.minimum(1, (BAR - tp) / 0.1)
+    if t_bar + BAR > 0:
+        add(pads, t_bar, pad / (len(chords[ci]) * 2), 0.07)
 
-# fade-in at start, fade-out at end
+# sidechain pump on pads from each kick
+pump = np.ones(N)
+for t in kick_times:
+    i = int(t * SR)
+    n = int(BEAT * 0.9 * SR)
+    curve = 1 - 0.6 * np.exp(-np.arange(n) / SR / 0.09)
+    j = min(N, i + n)
+    if i < N:
+        pump[i:j] = np.minimum(pump[i:j], curve[: j - i])
+music += pads * pump[:, None]
+
+# crashes on section starts
+for f in cues["crash"]:
+    n = int(1.8 * SR)
+    add(music, f / FPS, band_noise(n, 4000, 16000) * env(n, 0.001, 0.5), 0.12)
+
+# riser + snare roll into the drop
+n = int((BD1 - BD0) * SR)
+tr = np.arange(n) / SR
+prog = tr / tr[-1]
+riser = band_noise(n, 1200, 14000) * prog ** 2 * 0.5 + np.sin(2 * np.pi * np.cumsum(180 + 900 * prog ** 2) / SR) * prog ** 2 * 0.25
+add(music, BD0, riser, 0.55)
+t = BD0
+while t < BD1:
+    p = (t - BD0) / (BD1 - BD0)
+    step = BEAT if p < 0.5 else (BEAT / 2 if p < 0.8 else BEAT / 4)
+    add(music, t, CLAP, 0.06 + 0.12 * p)
+    t += step
+# drop impact (part of the music)
+n = int(1.2 * SR)
+tt = np.arange(n) / SR
+boom = np.sin(2 * np.pi * np.cumsum(40 + 70 * np.exp(-tt / 0.06)) / SR) * env(n, 0.002, 0.45)
+add(music, DROP, boom, 0.45)
+
+# final chord ring-out + fades
 tt = np.arange(N) / SR
-music *= np.minimum(1, tt / 0.3)[:, None]
-music *= np.clip((DUR - tt) / (DUR - END_FADE), 0, 1)[:, None] ** 1.5
+music *= np.minimum(1, tt / 0.15)[:, None]
+fade = np.clip((DUR - tt) / (DUR - END_FADE), 0, 1)[:, None]
+music *= fade ** 1.3
 
-# ---------------- SFX (same cue frames as visuals) ----------------
-sfx = np.zeros((N, 2))
-cues = TL["cues"]
+write_wav(ROOT / "audio/stems/music.wav", music / (np.abs(music).max() + 1e-9) * 0.9)
+write_wav(ROOT / "audio/mix_raw.wav", music / (np.abs(music).max() + 1e-9) * 0.7)
+# remove stems from the previous version that are no longer used
+for old in ("sfx.wav", "ambient.wav"):
+    (ROOT / "audio/stems" / old).unlink(missing_ok=True)
 
-for f in cues["whoosh"]:
-    n = int(0.42 * SR)
-    t = np.arange(n) / SR
-    nz = band_noise(n, 300, 9000)
-    shape = np.sin(np.pi * t / t[-1]) ** 2
-    # pseudo sweep: mix of low and high band, crossfaded
-    hi = band_noise(n, 2500, 10000)
-    w = nz * (1 - t / t[-1]) * 0.6 + hi * (t / t[-1]) * 0.6
-    add(sfx, sec(f) - 0.21, w * shape, 0.22)
-
-for f in cues["pop"]:
-    n = int(0.09 * SR)
-    t = np.arange(n) / SR
-    pop = np.sin(2 * np.pi * np.cumsum(520 + 500 * np.exp(-t / 0.015)) / SR) * env(n, 0.001, 0.03)
-    add(sfx, sec(f), pop, 0.30)
-
-for f in cues["click"]:
-    n = int(0.03 * SR)
-    t = np.arange(n) / SR
-    clk = (np.sin(2 * np.pi * 2200 * t) * 0.6 + band_noise(n, 3000, 9000) * 0.4) * env(n, 0.0005, 0.006)
-    add(sfx, sec(f), clk, 0.22)
-
-for r in cues["riser"]:
-    t0, t1 = sec(r["start"]), sec(r["end"])
-    n = int((t1 - t0) * SR)
-    t = np.arange(n) / SR
-    fr = 200 + 900 * (t / t[-1]) ** 2
-    tone = np.sin(2 * np.pi * np.cumsum(fr) / SR) * 0.3
-    nz = band_noise(n, 1500, 12000) * 0.7
-    add(sfx, t0, (tone + nz) * (t / t[-1]) ** 2, 0.20)
-
-for f in cues["impact"]:
-    n = int(1.0 * SR)
-    t = np.arange(n) / SR
-    boom = np.sin(2 * np.pi * np.cumsum(38 + 60 * np.exp(-t / 0.05)) / SR) * env(n, 0.002, 0.35)
-    crack = band_noise(n, 800, 8000) * env(n, 0.001, 0.05)
-    add(sfx, sec(f) - 0.08, boom * 0.8 + crack * 0.3, 0.35)
-
-# ---------------- AMBIENT (original footage sound, low bed) ----------------
-amb = np.zeros((N, 2))
-for s in TL["segments"]:
-    if s["type"] != "footage":
-        continue
-    d = s["dur"] / FPS
-    raw = subprocess.run(
-        ["ffmpeg", "-v", "error", "-ss", str(s["srcStart"]), "-t", str(d), "-i",
-         str(ROOT / f"public/footage/{s['clip']}.mp4"), "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"],
-        capture_output=True, check=True).stdout
-    a = np.frombuffer(raw, dtype="<f4").reshape(-1, 2).copy()
-    fade = int(0.04 * SR)
-    ramp = np.linspace(0, 1, fade)[:, None]
-    a[:fade] *= ramp
-    a[-fade:] *= ramp[::-1]
-    add(amb, sec(s["from"]), a, 1.1)
-
-write_wav(ROOT / "audio/stems/music.wav", music)
-write_wav(ROOT / "audio/stems/sfx.wav", sfx)
-write_wav(ROOT / "audio/stems/ambient.wav", amb)
-
-mix = music * 0.9 + sfx + amb
-write_wav(ROOT / "audio/mix_raw.wav", mix * 0.5)
-
-# Loudness: -14 LUFS integrated, true peak <= -1.5 dBTP (two-pass loudnorm, linear)
 src = str(ROOT / "audio/mix_raw.wav")
 out = str(ROOT / "public/audio/mix.wav")
 p1 = subprocess.run(["ffmpeg", "-hide_banner", "-i", src, "-af",
@@ -216,4 +236,4 @@ af = ("loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:"
       f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
       f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", out], check=True)
-print("wrote", out, "| first-pass input I:", m["input_i"], "TP:", m["input_tp"])
+print("wrote", out, "| input I:", m["input_i"], "TP:", m["input_tp"])
