@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for timing. Frames @ 25fps. src = source-clip seconds. v03: design section = quick-cut + moodboard grid of cabinet clips; booth A57 & A58; audio = event music only (no footage sound, no SFX).",
+  "_note": "Single source of truth for timing. Frames @ 25fps. src = source-clip seconds. v04: Norhendi booth clips IMG_8688 (hook), IMG_8682 (why), IMG_8683 (bridge). v03: design section = quick-cut + moodboard grid of cabinet clips; booth A57 & A58; audio = event music only (no footage sound, no SFX).",
   "fps": 25,
   "width": 1080,
   "height": 1920,
@@ -7,11 +7,21 @@
   "segments": [
     {
       "id": "S1_hook",
-      "type": "footage",
-      "clip": "IMG_8757",
+      "type": "montage",
       "from": 0,
       "dur": 80,
-      "srcStart": 0.0
+      "cuts": [
+        {
+          "clip": "IMG_8757",
+          "srcStart": 0.0,
+          "dur": 60
+        },
+        {
+          "clip": "IMG_8688",
+          "srcStart": 0.0,
+          "dur": 20
+        }
+      ]
     },
     {
       "id": "S2_question",
@@ -104,7 +114,7 @@
     {
       "id": "S6_why",
       "type": "footage",
-      "clip": "IMG_8783",
+      "clip": "IMG_8682",
       "from": 556,
       "dur": 98,
       "srcStart": 0.0
@@ -112,10 +122,10 @@
     {
       "id": "S7_bridge",
       "type": "footage",
-      "clip": "IMG_8785",
+      "clip": "IMG_8683",
       "from": 654,
       "dur": 98,
-      "srcStart": 0.0
+      "srcStart": 0.4
     },
     {
       "id": "S8_takeaway",

@@ -29,14 +29,19 @@ const Bar: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = 
 
 /* ---------------- S1 HOOK ---------------- */
 const S1: React.FC = () => {
-  const s = seg('S1_hook');
+  const {cuts} = seg('S1_hook') as unknown as {cuts: {clip: string; srcStart: number; dur: number}[]};
   const p = usePop(6);
   return (
     <AbsoluteFill>
-      {/* clip already pans across the booth; only a gentle push anchored on the sign */}
-      <Cam kf={[{f: 0, s: 1, ax: 400, ay: 250}, {f: s.dur, s: 1.06, ax: 400, ay: 250}]}>
-        <Footage clip={s.clip!} srcStart={s.srcStart!} />
-      </Cam>
+      {/* IMG_8757 pans across the Norhendi booth (gentle push on the sign), then a quick cut to IMG_8688 (sign + staff) */}
+      <Sequence durationInFrames={cuts[0].dur}>
+        <Cam kf={[{f: 0, s: 1, ax: 400, ay: 250}, {f: cuts[0].dur, s: 1.06, ax: 400, ay: 250}]}>
+          <Footage clip={cuts[0].clip} srcStart={cuts[0].srcStart} />
+        </Cam>
+      </Sequence>
+      <Sequence from={cuts[0].dur} durationInFrames={cuts[1].dur}>
+        <Footage clip={cuts[1].clip} srcStart={cuts[1].srcStart} />
+      </Sequence>
       <div
         style={{
           position: 'absolute',
@@ -483,7 +488,7 @@ const S7: React.FC = () => {
         style={{
           position: 'absolute',
           left: SAFE.left,
-          top: 250,
+          top: 1225,
           opacity: Math.min(1, p * 1.4),
           transform: `translateY(${(1 - p) * 40}px)`,
         }}
