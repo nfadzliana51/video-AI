@@ -182,57 +182,36 @@ const S3: React.FC = () => {
   );
 };
 
-/* ---------------- S4 POINT 01 — illustrative diagram ---------------- */
-const STEP = {len: 20, height: 48, detail: 76, out: 110};
+/* ---------------- S4 POINT 01 — illustrative diagrams: wall elevation -> floor plan ---------------- */
+// v05: no window / sink / plug details (per client); floor plan shown as the alternative.
+const STEP = {len: 20, height: 48, plan: 74, kitchen: 94};
+
+const draw = (p: number) => ({strokeDasharray: 1, strokeDashoffset: 1 - p});
 
 const KitchenDiagram: React.FC = () => {
   const f = useCurrentFrame();
-  const draw = interpolate(f, [2, 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE});
-  const step = f >= STEP.detail ? 3 : f >= STEP.height ? 2 : f >= STEP.len ? 1 : 0;
+  const d = interpolate(f, [2, 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE});
+  const step = f >= STEP.height ? 2 : f >= STEP.len ? 1 : 0;
   const on = (k: number) => (step === k ? C.yellow : 'rgba(255,255,255,0.28)');
   const base = 'rgba(255,255,255,0.75)';
-  const dash = (len: number) => ({strokeDasharray: len, strokeDashoffset: len * (1 - draw)});
-  const arrowIn = (k: number) =>
-    interpolate(f, [k === 1 ? STEP.len : STEP.height, (k === 1 ? STEP.len : STEP.height) + 10], [0, 1], {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-      easing: EASE,
-    });
-  const a1 = arrowIn(1);
-  const a2 = arrowIn(2);
+  const grow = (start: number) =>
+    interpolate(f, [start, start + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE});
+  const a1 = grow(STEP.len);
+  const a2 = grow(STEP.height);
   return (
     <svg width={900} height={760} viewBox="0 0 900 760" fill="none" strokeLinecap="round" strokeLinejoin="round">
       {/* wall */}
-      <rect x={130} y={40} width={700} height={560} stroke={base} strokeWidth={5} style={dash(2520)} />
-      {/* upper cabinets */}
-      <rect x={150} y={70} width={220} height={170} stroke={base} strokeWidth={4} style={dash(780)} />
-      <line x1={260} y1={70} x2={260} y2={240} stroke={base} strokeWidth={3} style={dash(170)} />
-      <rect x={610} y={70} width={200} height={170} stroke={base} strokeWidth={4} style={dash(740)} />
-      <line x1={710} y1={70} x2={710} y2={240} stroke={base} strokeWidth={3} style={dash(170)} />
-      {/* window */}
-      <g stroke={on(3)} strokeWidth={step === 3 ? 7 : 4}>
-        <rect x={410} y={80} width={160} height={150} style={dash(620)} />
-        <line x1={490} y1={80} x2={490} y2={230} style={dash(150)} />
-        <line x1={410} y1={155} x2={570} y2={155} style={dash(160)} />
-      </g>
-      {/* counter + lower cabinets */}
-      <line x1={140} y1={400} x2={820} y2={400} stroke={base} strokeWidth={10} style={dash(680)} />
-      <rect x={150} y={410} width={660} height={170} stroke={base} strokeWidth={4} style={dash(1660)} />
+      <rect x={130} y={40} width={700} height={560} stroke={base} strokeWidth={5} pathLength={1} style={draw(d)} />
+      {/* upper cabinets (continuous run) */}
+      <rect x={150} y={70} width={660} height={170} stroke={base} strokeWidth={4} pathLength={1} style={draw(d)} />
       {[315, 480, 645].map((x) => (
-        <line key={x} x1={x} y1={410} x2={x} y2={580} stroke={base} strokeWidth={3} style={dash(170)} />
+        <line key={x} x1={x} y1={70} x2={x} y2={240} stroke={base} strokeWidth={3} pathLength={1} style={draw(d)} />
       ))}
-      {/* sink + tap (water point) */}
-      <g stroke={on(3)} strokeWidth={step === 3 ? 6 : 4}>
-        <path d="M430 400 L440 430 L540 430 L550 400" style={dash(260)} />
-        <path d="M490 400 L490 350 L520 350 L520 365" style={dash(110)} />
-      </g>
-      {/* power points */}
-      {[210, 700].map((x) => (
-        <g key={x} stroke={on(3)} strokeWidth={step === 3 ? 6 : 4}>
-          <rect x={x} y={315} width={50} height={50} rx={8} style={dash(200)} />
-          <line x1={x + 17} y1={332} x2={x + 17} y2={348} />
-          <line x1={x + 33} y1={332} x2={x + 33} y2={348} />
-        </g>
+      {/* counter + lower cabinets */}
+      <line x1={140} y1={400} x2={820} y2={400} stroke={base} strokeWidth={10} pathLength={1} style={draw(d)} />
+      <rect x={150} y={410} width={660} height={170} stroke={base} strokeWidth={4} pathLength={1} style={draw(d)} />
+      {[315, 480, 645].map((x) => (
+        <line key={x} x1={x} y1={410} x2={x} y2={580} stroke={base} strokeWidth={3} pathLength={1} style={draw(d)} />
       ))}
       {/* length dimension */}
       <g stroke={on(1)} strokeWidth={step === 1 ? 7 : 4} opacity={a1}>
@@ -266,6 +245,65 @@ const KitchenDiagram: React.FC = () => {
   );
 };
 
+/* Simple illustrative house floor plan (top view); kitchen cabinets highlighted. */
+const FloorPlan: React.FC = () => {
+  const f = useCurrentFrame();
+  const d = interpolate(f, [STEP.plan, STEP.plan + 16], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: EASE,
+  });
+  const k = interpolate(f, [STEP.kitchen, STEP.kitchen + 10], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: EASE,
+  });
+  const wall = 'rgba(255,255,255,0.85)';
+  const W = {stroke: wall, strokeWidth: 9, pathLength: 1, style: draw(d)} as const;
+  const label = (x: number, y: number, t: string, size = 30, col = 'rgba(255,255,255,0.55)') => (
+    <text x={x} y={y} fill={col} fontFamily="IDisp" fontWeight={700} fontSize={size} textAnchor="middle" opacity={d} letterSpacing={size > 26 ? 2 : 1}>
+      {t}
+    </text>
+  );
+  return (
+    <svg width={900} height={760} viewBox="0 0 900 760" fill="none" strokeLinecap="square">
+      {/* kitchen cabinets (L-shape) */}
+      <g opacity={k}>
+        <rect x={485} y={652} width={205} height={40} fill="rgba(255,242,0,0.28)" stroke={C.yellow} strokeWidth={5} />
+        <rect x={485} y={415} width={40} height={237} fill="rgba(255,242,0,0.28)" stroke={C.yellow} strokeWidth={5} />
+      </g>
+      {/* outer walls */}
+      <rect x={80} y={40} width={740} height={660} {...W} />
+      {/* interior walls with door openings */}
+      <line x1={470} y1={40} x2={470} y2={250} {...W} />
+      <line x1={470} y1={300} x2={470} y2={520} {...W} />
+      <line x1={470} y1={575} x2={470} y2={700} {...W} />
+      <line x1={80} y1={330} x2={470} y2={330} {...W} />
+      <line x1={470} y1={400} x2={560} y2={400} {...W} />
+      <line x1={640} y1={400} x2={740} y2={400} {...W} />
+      <line x1={790} y1={400} x2={820} y2={400} {...W} />
+      <line x1={700} y1={400} x2={700} y2={700} {...W} />
+      {label(275, 195, 'BILIK')}
+      {label(275, 525, 'BILIK')}
+      {label(645, 230, 'RUANG TAMU')}
+      {label(760, 560, 'TANDAS', 22)}
+      <text
+        x={612}
+        y={560}
+        fill={k > 0 ? C.yellow : 'rgba(255,255,255,0.55)'}
+        fontFamily="IDisp"
+        fontWeight={800}
+        fontSize={34}
+        textAnchor="middle"
+        opacity={d}
+        letterSpacing={2}
+      >
+        DAPUR
+      </text>
+    </svg>
+  );
+};
+
 const Caption: React.FC<{from: number; to: number; children: React.ReactNode}> = ({from, to, children}) => {
   const f = useCurrentFrame();
   const o = interpolate(f, [from, from + 6, to - 4, to], [0, 1, 1, 0], {
@@ -294,24 +332,39 @@ const Caption: React.FC<{from: number; to: number; children: React.ReactNode}> =
 
 const S4: React.FC = () => {
   const s = seg('S4_point01');
+  const f = useCurrentFrame();
   const tag = useIn(10, 8);
+  // elevation hands over to the floor plan: out 0->1 between plan-6 and plan+8
+  const out = interpolate(f, [STEP.plan - 6, STEP.plan + 8], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: EASE,
+  });
   return (
     <AbsoluteFill>
       <CardBG glowY={45} />
-      {/* overview -> ease into window/plug/water detail -> hold -> reset */}
-      <Cam
-        kf={[
-          {f: 0, s: 1, ax: 540, ay: 930},
-          {f: STEP.detail, s: 1, ax: 540, ay: 930},
-          {f: STEP.detail + 12, s: 1.3, ax: 540, ay: 930},
-          {f: STEP.out, s: 1.3, ax: 540, ay: 930},
-          {f: STEP.out + 12, s: 1, ax: 540, ay: 930},
-        ]}
+      <div
+        style={{
+          position: 'absolute',
+          left: 90,
+          top: 560,
+          opacity: 1 - out,
+          transform: `scale(${1 - 0.08 * out})`,
+        }}
       >
-        <div style={{position: 'absolute', left: 90, top: 560}}>
-          <KitchenDiagram />
-        </div>
-      </Cam>
+        <KitchenDiagram />
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          left: 90,
+          top: 560,
+          opacity: out,
+          transform: `scale(${0.94 + 0.06 * out})`,
+        }}
+      >
+        <FloorPlan />
+      </div>
       <div
         style={{
           position: 'absolute',
@@ -327,15 +380,15 @@ const S4: React.FC = () => {
       >
         ILUSTRASI
       </div>
-      <PointLabel n="01" title="UKURAN RUANG" sub="atau bawa terus floor plan rumah" at={4} subAt={12} top={250} />
+      <PointLabel n="01" title="UKURAN RUANG" at={4} top={250} />
       <Caption from={STEP.len} to={STEP.height}>
         Panjang dinding
       </Caption>
-      <Caption from={STEP.height} to={STEP.detail}>
+      <Caption from={STEP.height} to={STEP.plan}>
         Tinggi siling
       </Caption>
-      <Caption from={STEP.detail} to={s.dur + 1}>
-        Tingkap, plug &amp; paip air
+      <Caption from={STEP.plan + 2} to={s.dur + 1}>
+        Atau bawa floor plan rumah
       </Caption>
     </AbsoluteFill>
   );

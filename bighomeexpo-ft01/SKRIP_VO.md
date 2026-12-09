@@ -1,4 +1,4 @@
-# Skrip VO — BIG HOME EXPO × Norhendi Cabinet (ikut preview v04)
+# Skrip VO — BIG HOME EXPO × Norhendi Cabinet (ikut preview v05)
 
 Status: **DRAF — untuk disemak.** Belum dirakam. Video v04 sekarang hanya ada muzik; skrip ini untuk dirakam sebagai voice-over jika diluluskan.
 
@@ -13,7 +13,7 @@ Status: **DRAF — untuk disemak.** Belum dirakam. Video v04 sekarang hanya ada 
 | 0.0–3.2 | Booth Norhendi + papan tanda | Nak buat kabinet dapur, wardrobe atau kabinet TV? |
 | 3.2–5.9 | Pengunjung pegang kepala | Tapi pening, tak tahu nak mula dari mana? |
 | 5.9–8.9 | Kad "Pastikan bawa ini" | Senang je. Sebelum datang expo, bawa dua benda ni. |
-| 8.9–14.1 | Diagram ukuran ruang | Pertama, ukuran ruang. Panjang dinding, tinggi siling, tingkap, plug dan paip. Atau terus bawa floor plan rumah. |
+| 8.9–14.1 | Diagram ukuran ruang → pelan lantai | Pertama, ukuran ruang. Panjang dinding dan tinggi siling. Atau terus bawa floor plan rumah. |
 | 14.1–22.2 | Montaj + moodboard design kabinet | Kedua, ni extra: design yang anda minat. Gambar dari Instagram, Pinterest, atau screenshot pun boleh. |
 | 22.2–26.2 | Kaunter konsultasi Norhendi | Kenapa? Sebab lebih senang nak terangkan ruang dan citarasa anda. |
 | 26.2–30.1 | Booth Norhendi penuh pengunjung | Jadi, bawa semua ni ke Norhendi Cabinet, Booth A57 dan A58. |
@@ -27,7 +27,7 @@ Status: **DRAF — untuk disemak.** Belum dirakam. Video v04 sekarang hanya ada 
 >
 > Senang je. Sebelum datang expo, bawa dua benda ni.
 >
-> Pertama, ukuran ruang. Panjang dinding, tinggi siling, tingkap, plug dan paip. Atau terus bawa floor plan rumah.
+> Pertama, ukuran ruang. Panjang dinding dan tinggi siling. Atau terus bawa floor plan rumah.
 >
 > Kedua, ni extra: design yang anda minat. Gambar dari Instagram, Pinterest, atau screenshot pun boleh.
 >
