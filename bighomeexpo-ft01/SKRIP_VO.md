@@ -1,6 +1,6 @@
 # Skrip VO — BIG HOME EXPO × Norhendi Cabinet (ikut preview v05)
 
-Status: **DRAF — untuk disemak.** Belum dirakam. Video v04 sekarang hanya ada muzik; skrip ini untuk dirakam sebagai voice-over jika diluluskan.
+Status: **DRAF — untuk disemak.** Belum dirakam. Video v05 sekarang hanya ada muzik; skrip ini untuk dirakam sebagai voice-over jika diluluskan.
 
 - Durasi video: 39.3 s · Rentak bacaan: santai, ~2.5–3 perkataan/saat
 - Gaya: Awareness–Edutainment (Hook → Persoalan → Penerangan → Contoh → Takeaway → Info event)
