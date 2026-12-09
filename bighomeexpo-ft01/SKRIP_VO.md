@@ -1,6 +1,6 @@
-# Skrip VO — BIG HOME EXPO × Norhendi Cabinet (ikut preview v05)
+# Skrip VO — BIG HOME EXPO × Norhendi Cabinet (ikut preview v06)
 
-Status: **DRAF — untuk disemak.** Belum dirakam. Video v05 sekarang hanya ada muzik; skrip ini untuk dirakam sebagai voice-over jika diluluskan.
+Status: **DRAF — untuk disemak.** Belum dirakam. Video v06 sekarang hanya ada muzik; skrip ini untuk dirakam sebagai voice-over jika diluluskan.
 
 - Durasi video: 39.3 s · Rentak bacaan: santai, ~2.5–3 perkataan/saat
 - Gaya: Awareness–Edutainment (Hook → Persoalan → Penerangan → Contoh → Takeaway → Info event)
@@ -14,7 +14,7 @@ Status: **DRAF — untuk disemak.** Belum dirakam. Video v05 sekarang hanya ada 
 | 3.2–5.9 | Pengunjung pegang kepala | Tapi pening, tak tahu nak mula dari mana? |
 | 5.9–8.9 | Kad "Pastikan bawa ini" | Senang je. Sebelum datang expo, bawa dua benda ni. |
 | 8.9–14.1 | Diagram ukuran ruang → pelan lantai | Pertama, ukuran ruang. Panjang dinding dan tinggi siling. Atau terus bawa floor plan rumah. |
-| 14.1–22.2 | Montaj + moodboard design kabinet | Kedua, ni extra: design yang anda minat. Gambar dari Instagram, Pinterest, atau screenshot pun boleh. |
+| 14.1–22.2 | Montaj + moodboard design (bar, dapur, kabinet TV, island, vanity) | Kedua, ni extra: design yang anda minat. Gambar dari Instagram, Pinterest, atau screenshot pun boleh. |
 | 22.2–26.2 | Kaunter konsultasi Norhendi | Kenapa? Sebab lebih senang nak terangkan ruang dan citarasa anda. |
 | 26.2–30.1 | Booth Norhendi penuh pengunjung | Jadi, bawa semua ni ke Norhendi Cabinet, Booth A57 dan A58. |
 | 30.1–33.3 | Kad takeaway | Datang bersedia, bincang pun lebih yakin. |

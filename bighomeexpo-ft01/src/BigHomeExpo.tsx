@@ -395,22 +395,24 @@ const S4: React.FC = () => {
 };
 
 /* ---------------- S5 POINT 02 — design references (extra): quick-cut + moodboard grid ---------------- */
-type Cut = {clip: string; srcStart: number; dur: number; blurTV?: boolean};
+type BlurBox = {x0: number; x1: number; top: number; w: number; h: number};
+type Cut = {clip: string; srcStart: number; dur: number; blur?: BlurBox};
 type Tile = {clip: string; srcStart: number; pos: string; rate?: number};
 
-/* IMG_1589 shows a third-party TV broadcast on screen: blur only the TV screen.
- * Box tracked by hand from frames at src 1.8/2.2/2.6/3.0 s (screen drifts left ~83 px/s in 1080 space). */
-const TVBlur: React.FC<{dur: number}> = ({dur}) => {
+/* Clips with a third-party TV broadcast on screen: blur only the TV screen.
+ * Box (1080x1920 space) tracked by hand from sampled frames; left edge moves x0 -> x1 over the cut.
+ * IMG_8748 (src 1.0-1.96): TV at x ~20-440 @0.9s -> ~164-540 @2.1s, y ~944-1420. */
+const TVBlur: React.FC<{dur: number; box: BlurBox}> = ({dur, box}) => {
   const f = useCurrentFrame();
-  const left = interpolate(f, [0, dur], [276, 196], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const left = interpolate(f, [0, dur], [box.x0, box.x1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <div
       style={{
         position: 'absolute',
         left,
-        top: 924,
-        width: 668,
-        height: 408,
+        top: box.top,
+        width: box.w,
+        height: box.h,
         backdropFilter: 'blur(34px)',
         WebkitBackdropFilter: 'blur(34px)',
         background: 'rgba(20,24,40,0.25)',
@@ -484,7 +486,7 @@ const S5: React.FC = () => {
         return (
           <Sequence key={from} from={from} durationInFrames={c.dur}>
             <Footage clip={c.clip} srcStart={c.srcStart} />
-            {c.blurTV ? <TVBlur dur={c.dur} /> : null}
+            {c.blur ? <TVBlur dur={c.dur} box={c.blur} /> : null}
           </Sequence>
         );
       })}

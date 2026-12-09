@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for timing. Frames @ 25fps. src = source-clip seconds. v04: Norhendi booth clips IMG_8688 (hook), IMG_8682 (why), IMG_8683 (bridge). v03: design section = quick-cut + moodboard grid of cabinet clips; booth A57 & A58; audio = event music only (no footage sound, no SFX).",
+  "_note": "Single source of truth for timing. Frames @ 25fps. src = source-clip seconds. v06: design montage/grid uses IMG_7562, IMG_8748 (TV blurred), IMG_5398, DJI_0914, DJI_0924. v04: Norhendi booth clips IMG_8688 (hook), IMG_8682 (why), IMG_8683 (bridge). v03: design section = quick-cut + moodboard grid of cabinet clips; booth A57 & A58; audio = event music only (no footage sound, no SFX).",
   "fps": 25,
   "width": 1080,
   "height": 1920,
@@ -50,64 +50,70 @@
       "dur": 204,
       "cuts": [
         {
-          "clip": "IMG_1567",
+          "clip": "DJI_0924",
+          "srcStart": 0.5,
+          "dur": 24
+        },
+        {
+          "clip": "IMG_7562",
           "srcStart": 1.0,
           "dur": 24
         },
         {
-          "clip": "IMG_1251",
+          "clip": "IMG_8748",
           "srcStart": 1.0,
-          "dur": 24
-        },
-        {
-          "clip": "IMG_1589",
-          "srcStart": 2.0,
           "dur": 24,
-          "blurTV": true
+          "blur": {
+            "x0": 0,
+            "x1": 120,
+            "top": 920,
+            "w": 480,
+            "h": 520
+          }
         },
         {
-          "clip": "IMG_1258",
-          "srcStart": 0.4,
+          "clip": "IMG_5398",
+          "srcStart": 3.2,
           "dur": 24
         },
         {
-          "clip": "IMG_1575",
-          "srcStart": 2.4,
+          "clip": "DJI_0914",
+          "srcStart": 4.0,
           "dur": 24
         }
       ],
       "gridFrom": 120,
       "grid": [
         {
-          "clip": "IMG_1567",
+          "clip": "DJI_0924",
           "srcStart": 0.0,
-          "pos": "50% 22%"
+          "pos": "50% 40%"
         },
         {
-          "clip": "IMG_1251",
-          "srcStart": 2.6,
-          "pos": "50% 25%"
-        },
-        {
-          "clip": "IMG_1258",
+          "clip": "IMG_7562",
           "srcStart": 0.0,
-          "pos": "50% 55%",
-          "rate": 0.95
+          "pos": "50% 28%"
         },
         {
-          "clip": "IMG_1575",
-          "srcStart": 1.6,
-          "pos": "50% 60%"
+          "clip": "IMG_5398",
+          "srcStart": 3.0,
+          "pos": "50% 45%",
+          "rate": 0.5
         },
         {
-          "clip": "IMG_1251",
-          "srcStart": 0.2,
-          "pos": "50% 62%"
+          "clip": "DJI_0914",
+          "srcStart": 2.9,
+          "pos": "50% 52%"
         },
         {
-          "clip": "IMG_1567",
-          "srcStart": 2.6,
-          "pos": "50% 65%"
+          "clip": "DJI_0924",
+          "srcStart": 1.8,
+          "pos": "50% 82%"
+        },
+        {
+          "clip": "IMG_7562",
+          "srcStart": 0.4,
+          "pos": "50% 72%"
         }
       ]
     },
