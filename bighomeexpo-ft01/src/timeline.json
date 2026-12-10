@@ -223,7 +223,27 @@
       "start": 919,
       "end": 983
     },
-    "drop": 983
+    "drop": 983,
+    "sfx": {
+      "slap": [
+        31,
+        53,
+        73
+      ],
+      "whoosh": [
+        463,
+        488
+      ],
+      "pop": [
+        514,
+        518,
+        522,
+        526,
+        530,
+        534
+      ],
+      "_note": "Picture-reveal SFX (v11). slap = hook photo prints landing; whoosh = design quick-cuts (first cut already has the crash); pop = moodboard tiles. Visual flash uses the same frames."
+    }
   },
   "music": {
     "bpm": 121.101,

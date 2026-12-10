@@ -1,4 +1,4 @@
-"""v08 audio: supplied ElevenLabs voice-over + ORIGINAL event-style music ducked under it (no footage sound, no SFX).
+"""v11 audio: supplied ElevenLabs voice-over + ORIGINAL event-style music ducked under it + code-generated picture-reveal SFX (no footage sound).
 
 Upbeat 125 BPM four-on-the-floor "expo / event" groove generated with numpy:
 kick, claps, open hats, offbeat bass, bright chord stabs, 16th pluck arp,
@@ -223,6 +223,48 @@ music *= fade ** 1.3
 music = music / (np.abs(music).max() + 1e-9) * 0.9
 write_wav(ROOT / "audio/stems/music.wav", music)
 
+# ---------------- PICTURE-REVEAL SFX (v11): same frames as the visual flashes (cues.sfx) ----------------
+def slap_sfx():
+    # photo print landing: papery snap + soft low thump
+    n = int(0.25 * SR)
+    t = np.arange(n) / SR
+    snap = band_noise(n, 900, 6500) * env(n, 0.0005, 0.035)
+    thump = np.sin(2 * np.pi * np.cumsum(70 + 110 * np.exp(-t / 0.025)) / SR) * env(n, 0.001, 0.07)
+    return snap * 0.8 + thump * 0.7
+
+
+def whoosh_sfx(pre=0.22, post=0.12):
+    # air sweep that peaks on the cut; returns (signal, seconds before the cut it starts)
+    n = int((pre + post) * SR)
+    t = np.arange(n) / SR
+    shape = np.where(t < pre, (t / pre) ** 2.2, np.exp(-(t - pre) / (post / 3)))
+    lo = band_noise(n, 300, 2500) * shape
+    hi = band_noise(n, 2500, 9000) * shape * np.clip(t / pre, 0, 1)
+    return (lo * 0.7 + hi * 0.5), pre
+
+
+def pop_sfx():
+    # light bubbly pop for the moodboard tiles
+    n = int(0.09 * SR)
+    t = np.arange(n) / SR
+    tone = np.sin(2 * np.pi * np.cumsum(650 + 900 * (t / t[-1])) / SR) * env(n, 0.001, 0.025)
+    click = band_noise(n, 3000, 9000) * env(n, 0.0003, 0.004)
+    return tone * 0.8 + click * 0.3
+
+
+sfx = np.zeros((N, 2))
+sc = cues.get("sfx", {})
+for k, f in enumerate(sc.get("slap", [])):
+    add(sfx, f / FPS - 0.005, slap_sfx(), 1.0, pan=(-0.25, 0.25, 0.0)[k % 3])
+for f in sc.get("whoosh", []):
+    w, pre = whoosh_sfx()
+    add(sfx, f / FPS - pre, w, 1.3)
+for k, f in enumerate(sc.get("pop", [])):
+    add(sfx, f / FPS, pop_sfx(), 0.9, pan=-0.3 if k % 2 == 0 else 0.3)
+if np.abs(sfx).max() > 0:
+    sfx = sfx / np.abs(sfx).max() * 0.9
+write_wav(ROOT / "audio/stems/sfx.wav", sfx)
+
 # ---------------- VOICE-OVER (v08): supplied recording, untouched except level/placement ----------------
 vo_cfg = TL.get("vo")
 if vo_cfg:
@@ -250,14 +292,20 @@ if vo_cfg:
     vo_rms = np.sqrt(np.mean(vo_src ** 2))
     mus_rms = np.sqrt(np.mean(music ** 2)) + 1e-9
     music_bed = music * (vo_rms / mus_rms) * 1.0 * gain[:, None]
+    # SFX sit under the voice: peak about 6 dB below the voice's peak, dipped a further 4 dB while it speaks
+    sfx_gain = 10 ** ((-4.0 * active) / 20)
+    sfx_gain = np.repeat(sfx_gain, hop)
+    sfx_gain = np.concatenate([sfx_gain, np.full(N - len(sfx_gain), sfx_gain[-1] if len(sfx_gain) else 1.0)])
+    sfx_bed = sfx * (np.abs(vo_src).max() * 0.5) * sfx_gain[:, None]
+    write_wav(ROOT / "audio/stems/sfx_placed.wav", sfx_bed)
     write_wav(ROOT / "audio/stems/vo_placed.wav", vo)
     write_wav(ROOT / "audio/stems/music_ducked.wav", music_bed)
-    mix = vo + music_bed
+    mix = vo + music_bed + sfx_bed
 else:
-    mix = music
+    mix = music + sfx * 0.3
 write_wav(ROOT / "audio/mix_raw.wav", mix / (np.abs(mix).max() + 1e-9) * 0.7)
 # remove stems from the previous version that are no longer used
-for old in ("sfx.wav", "ambient.wav"):
+for old in ("ambient.wav",):
     (ROOT / "audio/stems" / old).unlink(missing_ok=True)
 
 src = str(ROOT / "audio/mix_raw.wav")

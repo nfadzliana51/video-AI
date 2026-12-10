@@ -28,6 +28,21 @@ const Bar: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = 
 );
 
 /* ---------------- S1 HOOK ---------------- */
+/* White flash that fades out over a few frames: the "hit" when a picture lands. */
+const Flash: React.FC<{at: number; peak?: number; len?: number; radius?: number}> = ({at, peak = 0.75, len = 6, radius = 0}) => {
+  const f = useCurrentFrame() - at;
+  if (f < 0 || f > len) return null;
+  const o = interpolate(f, [0, 1, len], [0, peak, 0], {extrapolateRight: 'clamp'});
+  return <AbsoluteFill style={{background: '#fff', opacity: o, borderRadius: radius, pointerEvents: 'none'}} />;
+};
+
+/* Footage punch: scale settles from `from` to 1 over `len` frames after a cut. */
+const Punch: React.FC<{from?: number; len?: number; children: React.ReactNode}> = ({from = 1.1, len = 8, children}) => {
+  const f = useCurrentFrame();
+  const sc = interpolate(f, [0, len], [from, 1], {extrapolateRight: 'clamp', easing: EASE});
+  return <AbsoluteFill style={{transform: `scale(${sc})`}}>{children}</AbsoluteFill>;
+};
+
 /* Photo print slapped onto the hook as the VO names each cabinet type. */
 type Photo = {src: string; label: string; at: number; x: number; y: number; rot: number};
 const Slap: React.FC<{p: Photo}> = ({p}) => {
@@ -55,6 +70,7 @@ const Slap: React.FC<{p: Photo}> = ({p}) => {
       }}
     >
       <Img src={staticFile(p.src)} style={{width: W, height: H, objectFit: 'cover', display: 'block', borderRadius: 4}} />
+      <Flash at={p.at + 3} peak={0.55} len={6} radius={10} />
       <div style={{position: 'absolute', left: 30, top: 30, background: C.yellow, borderRadius: 10, padding: '6px 16px'}}>
         <T size={38} color={C.ink}>
           {p.label}
@@ -67,8 +83,15 @@ const Slap: React.FC<{p: Photo}> = ({p}) => {
 const S1: React.FC = () => {
   const {cuts, photos} = seg('S1_hook') as unknown as {cuts: {clip: string; srcStart: number; dur: number}[]; photos: Photo[]};
   const p = usePop(6);
+  const fr = useCurrentFrame();
+  let shake = 0;
+  for (const ph of photos) {
+    const d = fr - (ph.at + 3);
+    if (d >= 0 && d < 7) shake += 9 * (1 - d / 7) * Math.sin(d * 2.6);
+  }
   return (
     <AbsoluteFill>
+      <AbsoluteFill style={{transform: `translate(${shake}px, ${shake * 0.6}px) scale(1.02)`}}>
       {/* IMG_8757 pans across the Norhendi booth (gentle push on the sign), then a quick cut to IMG_8688 (sign + staff) */}
       <Sequence durationInFrames={cuts[0].dur}>
         <Cam kf={[{f: 0, s: 1, ax: 400, ay: 250}, {f: cuts[0].dur, s: 1.06, ax: 400, ay: 250}]}>
@@ -78,6 +101,7 @@ const S1: React.FC = () => {
       <Sequence from={cuts[0].dur} durationInFrames={cuts[1].dur}>
         <Footage clip={cuts[1].clip} srcStart={cuts[1].srcStart} />
       </Sequence>
+      </AbsoluteFill>
       <div
         style={{
           position: 'absolute',
@@ -505,6 +529,7 @@ const GridTile: React.FC<{t: Tile; at: number; x: number; y: number; w: number; 
         rate={t.rate ?? 1}
         style={{width: w, height: h, objectFit: 'cover', objectPosition: t.pos}}
       />
+      <Flash at={at + 1} peak={0.6} len={6} />
       <Heart at={at + 6} />
     </div>
   );
@@ -526,8 +551,11 @@ const S5: React.FC = () => {
         acc += c.dur;
         return (
           <Sequence key={from} from={from} durationInFrames={c.dur}>
-            <Footage clip={c.clip} srcStart={c.srcStart} />
-            {c.blur ? <TVBlur dur={c.dur} box={c.blur} /> : null}
+            <Punch>
+              <Footage clip={c.clip} srcStart={c.srcStart} />
+              {c.blur ? <TVBlur dur={c.dur} box={c.blur} /> : null}
+            </Punch>
+            <Flash at={0} peak={0.5} len={5} />
           </Sequence>
         );
       })}
