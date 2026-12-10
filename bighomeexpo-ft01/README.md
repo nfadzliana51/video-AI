@@ -1,16 +1,16 @@
 # BIG HOME EXPO — VGC-FT01 (Edit Footage · Fast Track)
 
-Status: **PREVIEW v11 — menunggu kelulusan. Belum final export.** (v01–v10 disimpan untuk perbandingan)
+Status: **PREVIEW v12 — menunggu kelulusan. Belum final export.** (v01–v11 disimpan untuk perbandingan)
 
-- Preview: `out/preview_v11.mp4` (1080×1920, 25 fps, 50.00 s, H.264 + AAC)
+- Preview: `out/preview_v12.mp4` (1080×1920, 25 fps, 50.00 s, H.264 + AAC)
 - Objektif: Awareness–Edutainment · Audience: orang yang nak buat kabinet
 - Gaya: Point-by-Point Explainer (hybrid: footage expo + kad/diagram motion)
 - Brand: BIG HOME EXPO + Norhendi Cabinet (logo sebaris) · Booth A57 & A58
-- Audio: **VO ElevenLabs yang dibekalkan** (`audio/vo/vo_elevenlabs_luqman.mp3`, 48.1 s, tidak dipotong/dipercepat, mula pada 0.20 s) + muzik event original (≈121.1 BPM) di-duck ~11 dB di bawah suara. Tiada bunyi footage.
+- Audio: **VO ElevenLabs yang dibekalkan** (`audio/vo/vo_elevenlabs_luqman.mp3`, 48.1 s, tidak dipotong/dipercepat, mula pada 0.20 s) + **muzik latar yang dibekalkan: "Creamy" oleh Limujii (freetouse.com)** (`audio/music/`), dimainkan dari 66.56 s supaya bahagian penuh lagu bermula tepat pada kad info event; di-duck ~14 dB di bawah suara. Tiada bunyi footage. (Muzik event jana-kod lama kekal sebagai fallback jika `music.file` dibuang.)
 - v11: kesan setiap kali gambar ditunjuk, visual + bunyi pada frame yang sama (`cues.sfx`): gambar hook = flash + goncang kecil + bunyi tepek; quick-cut design = punch-in + flash + whoosh; jubin moodboard = flash + pop. SFX dijana melalui kod, ~10 dB di bawah puncak suara.
 - v09: setiap babak dan teks disegerakkan dengan **masa perkataan sebenar** (transkripsi Whisper medium yang dijalankan setempat). Durasi melebihi sasaran 30–40 s kerana VO sendiri 48.1 s.
 
-## Flow v11 (masa VO = masa perkataan sebenar + 0.20 s)
+## Flow v12 (masa VO = masa perkataan sebenar + 0.20 s)
 
 | Output (s) | Babak | Sumber (timecode asal) | VO bermula | Teks atas skrin |
 |---|---|---|---|---|

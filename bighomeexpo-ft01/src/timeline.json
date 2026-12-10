@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for timing. Frames @ 25fps. src = source-clip seconds. v10: hook gets photo prints of a kitchen, wardrobe and TV cabinet slapped on as the VO names each. v09: every scene and text reveal synced to word timestamps from a Whisper transcript of the ElevenLabs VO (VO starts at frame 5). Earlier: v08 VO added; v07 IMG_8777; v06 design clips; v04 Norhendi booth clips; v03 music only, booth A57 & A58.",
+  "_note": "Single source of truth for timing. Frames @ 25fps. src = source-clip seconds. v12: background music = supplied Limujii 'Creamy'. v11: picture-reveal flash + SFX. v10: hook gets photo prints of a kitchen, wardrobe and TV cabinet slapped on as the VO names each. v09: every scene and text reveal synced to word timestamps from a Whisper transcript of the ElevenLabs VO (VO starts at frame 5). Earlier: v08 VO added; v07 IMG_8777; v06 design clips; v04 Norhendi booth clips; v03 music only, booth A57 & A58.",
   "fps": 25,
   "width": 1080,
   "height": 1920,
@@ -248,7 +248,9 @@
   "music": {
     "bpm": 121.101,
     "gridOriginFrame": 438,
-    "_note": "44 beats between S5 start (438) and the drop on S9 (983); ducked under VO"
+    "_note": "v12: supplied track \"Creamy\" by Limujii (freetouse.com). srcStart puts the track's full section (105.88 s) on the end card (frame 983 = 39.32 s). bpm/gridOriginFrame only drive the old generated music, kept as a fallback when no file is set.",
+    "file": "audio/music/Limujii_-_Creamy_freetouse.com.mp3",
+    "srcStart": 66.56
   },
   "vo": {
     "file": "audio/vo/vo_elevenlabs_luqman.mp3",

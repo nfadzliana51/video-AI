@@ -1,4 +1,4 @@
-"""v11 audio: supplied ElevenLabs voice-over + ORIGINAL event-style music ducked under it + code-generated picture-reveal SFX (no footage sound).
+"""v12 audio: supplied ElevenLabs voice-over + supplied music file (or, without one, ORIGINAL generated event music) ducked under it + code-generated picture-reveal SFX (no footage sound).
 
 Upbeat 125 BPM four-on-the-floor "expo / event" groove generated with numpy:
 kick, claps, open hats, offbeat bass, bright chord stabs, 16th pluck arp,
@@ -220,6 +220,18 @@ music *= np.minimum(1, tt / 0.15)[:, None]
 fade = np.clip((DUR - tt) / (DUR - END_FADE), 0, 1)[:, None]
 music *= fade ** 1.3
 
+# v12: a supplied music file replaces the generated groove (same ducking and fades)
+if TL["music"].get("file"):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(TL["music"].get("srcStart", 0)), "-i",
+                          str(ROOT / TL["music"]["file"]), "-t", str(DUR + 0.5), "-ac", "2", "-ar", str(SR),
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    trk = np.frombuffer(raw, dtype="<f4").reshape(-1, 2).astype(np.float64)
+    music = np.zeros((N, 2))
+    music[: min(N, len(trk))] = trk[:N]
+    tt = np.arange(N) / SR
+    music *= np.minimum(1, tt / 0.3)[:, None]
+    music *= (np.clip((DUR - tt) / (DUR - END_FADE), 0, 1) ** 1.3)[:, None]
+
 music = music / (np.abs(music).max() + 1e-9) * 0.9
 write_wav(ROOT / "audio/stems/music.wav", music)
 
@@ -285,13 +297,13 @@ if vo_cfg:
         c = a_att if frame_env[i] > prev else a_rel
         sm[i] = c * prev + (1 - c) * frame_env[i]
     active = np.clip(sm / 0.02, 0, 1)  # 0 = silence, 1 = speech
-    duck_db = -11.0
+    duck_db = -14.0 if TL["music"].get("file") else -11.0
     gain = 10 ** ((duck_db * active) / 20)
     gain = np.repeat(gain, hop)
     gain = np.concatenate([gain, np.full(N - len(gain), gain[-1] if len(gain) else 1.0)])
     vo_rms = np.sqrt(np.mean(vo_src ** 2))
     mus_rms = np.sqrt(np.mean(music ** 2)) + 1e-9
-    music_bed = music * (vo_rms / mus_rms) * 1.0 * gain[:, None]
+    music_bed = music * (vo_rms / mus_rms) * (1.26 if TL["music"].get("file") else 1.0) * gain[:, None]
     # SFX sit under the voice: peak about 6 dB below the voice's peak, dipped a further 4 dB while it speaks
     sfx_gain = 10 ** ((-4.0 * active) / 20)
     sfx_gain = np.repeat(sfx_gain, hop)
