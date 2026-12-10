@@ -1,6 +1,8 @@
 # BIG HOME EXPO — VGC-FT01 (Edit Footage · Fast Track)
 
-Status: **PREVIEW v12 — menunggu kelulusan. Belum final export.** (v01–v11 disimpan untuk perbandingan)
+Status: **FINAL EXPORT siap** (diluluskan daripada preview v12): `out/final/BigHomeExpo_Norhendi_FINAL_1080x1920.mp4` (H.264 CRF 16, AAC 320 kbps, 50.0 s, -14 LUFS). Preview v01–v12 disimpan untuk rujukan.
+
+Kredit muzik untuk caption posting (semak syarat freetouse.com): *Music: "Creamy" by Limujii (freetouse.com)*
 
 - Preview: `out/preview_v12.mp4` (1080×1920, 25 fps, 50.00 s, H.264 + AAC)
 - Objektif: Awareness–Edutainment · Audience: orang yang nak buat kabinet
