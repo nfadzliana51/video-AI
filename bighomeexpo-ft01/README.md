@@ -1,29 +1,30 @@
 # BIG HOME EXPO — VGC-FT01 (Edit Footage · Fast Track)
 
-Status: **PREVIEW v07 — menunggu kelulusan. Belum final export.** (v01–v06 disimpan untuk perbandingan)
+Status: **PREVIEW v08 — menunggu kelulusan. Belum final export.** (v01–v07 disimpan untuk perbandingan)
 
-- Preview: `out/preview_v07.mp4` (1080×1920, 25 fps, 39.28 s, H.264 + AAC)
+- Preview: `out/preview_v08.mp4` (1080×1920, 25 fps, 49.12 s, H.264 + AAC)
 - Objektif: Awareness–Edutainment · Audience: orang yang nak buat kabinet
 - Gaya: Point-by-Point Explainer (hybrid: footage expo + kad/diagram motion)
 - Brand: BIG HOME EXPO + Norhendi Cabinet (logo sebaris) · Booth A57 & A58
-- Audio v03: **muzik event original sahaja** (125 BPM, dijana melalui kod). Bunyi asal footage dan SFX dibuang.
+- Audio v08: **VO ElevenLabs yang dibekalkan** (`audio/vo/vo_elevenlabs_luqman.mp3`, 48.1 s, tidak dipotong/dipercepat) + muzik event original (≈120.7 BPM) di-duck ~11 dB di bawah suara. Tiada bunyi footage/SFX.
+- Durasi melebihi sasaran 30–40 s kerana VO sendiri 48.1 s; visual diselaraskan ikut suara.
 
-## Flow v07 (timeline output, bukan timecode footage asal)
+## Flow v08 (timeline output; masa VO dianggar daripada jeda, bukan transkripsi)
 
-| Output | Babak | Sumber (timecode asal) | Teks atas skrin |
-|---|---|---|---|
-| 0.00–3.20 | Hook | IMG_8757 0.00–2.40 (booth Norhendi) → IMG_8688 0.00–0.80 (papan tanda + staf) | NAK BUAT KABINET? |
-| 3.20–5.88 | Persoalan | IMG_8788 0.00–2.68 (punch-in) | Tapi pening nak mula dari mana? |
-| 5.88–8.88 | Penerangan | Kad motion | Sebelum datang ke expo, pastikan bawa ini: 01 Ukuran ruang / floor plan · 02 Design yang anda minat (EXTRA) |
-| 8.88–14.08 | Point 01 | Diagram ilustrasi: dinding + kabinet (tanpa tingkap/sink/plug) → pelan lantai rumah, dapur ditonjolkan | Ukuran ruang: Panjang dinding → Tinggi siling → Atau bawa floor plan rumah |
-| 14.08–18.88 | Point 02 quick-cut (ikut beat, 0.96 s setiap satu) | DJI_0924 0.5 (bar marmar hijau) · IMG_7562 1.0 (dapur krim arch rotan) · IMG_8748 1.0 (kabinet TV, skrin TV dikaburkan) · IMG_5398 3.2 (island + kabinet arch kayu) · DJI_0914 4.0 (vanity bilik air) | 02 Design yang anda minat (EXTRA) |
-| 18.88–22.24 | Point 02 moodboard 6 gambar | DJI_0924 0.0/1.8 · IMG_7562 0.0/0.4 · IMG_5398 3.0 (0.5×) · DJI_0914 2.9 | + Gambar atau screenshot pun boleh |
-| 22.24–25.48 | Kenapa | IMG_8777 0.00–3.24 (kaunter Norhendi sibuk, staf menerangkan kepada pelanggan) | Kenapa perlu bawa? Senang terangkan ruang & citarasa anda |
-| 25.48–30.08 | Jambatan | IMG_8683 0.40–5.00 (booth Norhendi penuh pelanggan; panel di bawah supaya papan tanda kelihatan) | Bawa semua ni ke [BIG HOME EXPO | Norhendi Cabinet] · BOOTH A57 & A58 |
-| 30.08–33.28 | Takeaway (muzik breakdown + riser) | Kad motion | Datang bersedia, bincang lebih yakin. |
-| 33.28–39.28 | Info event + CTA (drop muzik) | Latar IMG_8784 kabur | Logo sebaris · 18–20 Disember 2026 (Jumaat–Ahad) · 11 pagi–9 malam · Setia City Convention Centre (SCCC) · Ballroom · "Jumpa kami di BOOTH A57 & A58" |
+| Output | Babak | Sumber (timecode asal) | VO (anggaran) | Teks atas skrin |
+|---|---|---|---|---|
+| 0.00–3.84 | Hook | IMG_8757 0.00–3.04 → IMG_8688 0.00–0.80 | Nak buat kabinet… | NAK BUAT KABINET? |
+| 3.84–6.68 | Persoalan | IMG_8788 0.00–2.67 (0.94×) | Tapi pening… | Tapi pening nak mula dari mana? |
+| 6.68–10.40 | Penerangan | Kad motion | Senang je. Sebelum datang expo… | Pastikan bawa ini: 01 · 02 (EXTRA) |
+| 10.40–16.96 | Point 01 | Diagram ilustrasi → pelan lantai | Pertama, ukuran ruang… floor plan | Panjang dinding → Tinggi siling → Atau bawa floor plan rumah |
+| 16.96–20.80 | Point 02 quick-cut (4 × 0.96 s) | DJI_0924 0.5 · IMG_7562 1.0 · IMG_8748 1.0 (skrin TV dikaburkan) · IMG_5398 3.2 | Kedua, ni extra… | 02 Design yang anda minat (EXTRA) |
+| 20.80–24.12 | Point 02 moodboard | DJI_0924 · IMG_7562 · IMG_5398 · DJI_0914 | Gambar dari Instagram… | + Gambar atau screenshot pun boleh |
+| 24.12–28.20 | Kenapa | IMG_8777 0.00–3.22 (0.79×) | Kenapa? Sebab… | Kenapa perlu bawa? |
+| 28.20–34.28 | Jambatan | IMG_8683 0.00–5.20 (0.855×) | Jadi, bawa semua ni ke Norhendi Cabinet, Booth A57 dan A58 | Logo sebaris · BOOTH A57 & A58 |
+| 34.28–36.84 | Takeaway | Kad motion (muzik breakdown + riser) | Datang bersedia… | Datang bersedia, bincang lebih yakin. |
+| 36.84–49.12 | Info event + CTA (drop muzik) | Latar IMG_8784 kabur | Jumpa kami di BIG HOME EXPO… | Tarikh · masa · tempat · BOOTH A57 & A58 |
 
-Tidak digunakan dalam v07: IMG_8682 (diganti IMG_8777); IMG_1251, IMG_1258, IMG_1567, IMG_1575, IMG_1589 (diganti klip design baharu); IMG_8783, IMG_8785, IMG_8787 (IMG_8784 hanya sebagai latar kabur kad akhir).
+Tidak digunakan dalam v08: IMG_8682, IMG_1251, IMG_1258, IMG_1567, IMG_1575, IMG_1589, IMG_8783, IMG_8785, IMG_8787 (IMG_8784 hanya latar kabur kad akhir; DJI_0914 hanya dalam moodboard).
 
 ## Struktur projek
 
@@ -32,10 +33,11 @@ src/timeline.json      # SATU sumber timing: segmen + cue SFX (dipakai visual & 
 src/BigHomeExpo.tsx    # babak S1–S9 (teks, kamera virtual, kad)
 src/components.tsx     # Cam (punch-in/zoom berlabuh), PointLabel, Chip, Sweep, CardBG
 src/theme.ts           # warna brand (kuning #FFF200 + putih atas gelap) & safe area
-scripts/make_audio.py  # muzik event original melalui kod (tiada bunyi footage/SFX) → public/audio/mix.wav
+scripts/make_audio.py  # VO + muzik event original (di-duck bawah VO) melalui kod → public/audio/mix.wav
 scripts/make_proxies.sh# jana proxy 1440×2560 daripada .MOV asal (tidak ubah fail asal)
 public/brand, public/fonts (Inter Display, SIL OFL), public/audio
-audio/stems/           # music.wav (boleh diganti dengan muzik berlesen)
+audio/vo/              # VO asal (ElevenLabs) — tidak diubah
+audio/stems/           # music.wav, music_ducked.wav, vo_placed.wav
 ```
 
 ## Cara edit & render semula

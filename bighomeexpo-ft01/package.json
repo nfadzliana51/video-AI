@@ -4,7 +4,7 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "audio": "python3 scripts/make_audio.py",
-    "render": "remotion render src/index.ts BigHomeExpo out/preview_v07.mp4 --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=192k"
+    "render": "remotion render src/index.ts BigHomeExpo out/preview_v08.mp4 --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=192k"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.549",

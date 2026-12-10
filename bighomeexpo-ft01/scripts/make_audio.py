@@ -1,4 +1,4 @@
-"""v03 audio: ORIGINAL event-style music only (no footage sound, no separate SFX).
+"""v08 audio: supplied ElevenLabs voice-over + ORIGINAL event-style music ducked under it (no footage sound, no SFX).
 
 Upbeat 125 BPM four-on-the-floor "expo / event" groove generated with numpy:
 kick, claps, open hats, offbeat bass, bright chord stabs, 16th pluck arp,
@@ -220,8 +220,42 @@ music *= np.minimum(1, tt / 0.15)[:, None]
 fade = np.clip((DUR - tt) / (DUR - END_FADE), 0, 1)[:, None]
 music *= fade ** 1.3
 
-write_wav(ROOT / "audio/stems/music.wav", music / (np.abs(music).max() + 1e-9) * 0.9)
-write_wav(ROOT / "audio/mix_raw.wav", music / (np.abs(music).max() + 1e-9) * 0.7)
+music = music / (np.abs(music).max() + 1e-9) * 0.9
+write_wav(ROOT / "audio/stems/music.wav", music)
+
+# ---------------- VOICE-OVER (v08): supplied recording, untouched except level/placement ----------------
+vo_cfg = TL.get("vo")
+if vo_cfg:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / vo_cfg["file"]), "-ac", "2", "-ar", str(SR),
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    vo_src = np.frombuffer(raw, dtype="<f4").reshape(-1, 2)
+    vo = np.zeros((N, 2))
+    add(vo, vo_cfg["offsetFrames"] / FPS, vo_src)
+    # sidechain envelope from the voice: fast attack (~25 ms), slow release (~350 ms)
+    mono = np.abs(vo).mean(1)
+    hop = 240  # 5 ms
+    nb = N // hop
+    frame_env = mono[: nb * hop].reshape(nb, hop).max(1)
+    sm = np.zeros(nb)
+    a_att, a_rel = np.exp(-1 / 5), np.exp(-1 / 70)
+    for i in range(nb):
+        prev = sm[i - 1] if i else 0.0
+        c = a_att if frame_env[i] > prev else a_rel
+        sm[i] = c * prev + (1 - c) * frame_env[i]
+    active = np.clip(sm / 0.02, 0, 1)  # 0 = silence, 1 = speech
+    duck_db = -11.0
+    gain = 10 ** ((duck_db * active) / 20)
+    gain = np.repeat(gain, hop)
+    gain = np.concatenate([gain, np.full(N - len(gain), gain[-1] if len(gain) else 1.0)])
+    vo_rms = np.sqrt(np.mean(vo_src ** 2))
+    mus_rms = np.sqrt(np.mean(music ** 2)) + 1e-9
+    music_bed = music * (vo_rms / mus_rms) * 1.0 * gain[:, None]
+    write_wav(ROOT / "audio/stems/vo_placed.wav", vo)
+    write_wav(ROOT / "audio/stems/music_ducked.wav", music_bed)
+    mix = vo + music_bed
+else:
+    mix = music
+write_wav(ROOT / "audio/mix_raw.wav", mix / (np.abs(mix).max() + 1e-9) * 0.7)
 # remove stems from the previous version that are no longer used
 for old in ("sfx.wav", "ambient.wav"):
     (ROOT / "audio/stems" / old).unlink(missing_ok=True)

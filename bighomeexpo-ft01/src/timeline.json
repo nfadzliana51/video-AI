@@ -1,20 +1,20 @@
 {
-  "_note": "Single source of truth for timing. Frames @ 25fps. src = source-clip seconds. v07: S6 uses IMG_8777 (busy Norhendi counter), S7 extended to keep the drop on the bar line. v06: design montage/grid uses IMG_7562, IMG_8748 (TV blurred), IMG_5398, DJI_0914, DJI_0924. v04: Norhendi booth clips IMG_8688 (hook), IMG_8682 (why), IMG_8683 (bridge). v03: design section = quick-cut + moodboard grid of cabinet clips; booth A57 & A58; audio = event music only (no footage sound, no SFX).",
+  "_note": "Single source of truth for timing. Frames @ 25fps. src = source-clip seconds. v08: retimed to ElevenLabs VO (48.1 s), music ducked under VO. v07: S6 uses IMG_8777 (busy Norhendi counter), S7 extended to keep the drop on the bar line. v06: design montage/grid uses IMG_7562, IMG_8748 (TV blurred), IMG_5398, DJI_0914, DJI_0924. v04: Norhendi booth clips IMG_8688 (hook), IMG_8682 (why), IMG_8683 (bridge). v03: design section = quick-cut + moodboard grid of cabinet clips; booth A57 & A58; audio = event music only (no footage sound, no SFX).",
   "fps": 25,
   "width": 1080,
   "height": 1920,
-  "durationInFrames": 982,
+  "durationInFrames": 1228,
   "segments": [
     {
       "id": "S1_hook",
       "type": "montage",
       "from": 0,
-      "dur": 80,
+      "dur": 96,
       "cuts": [
         {
           "clip": "IMG_8757",
           "srcStart": 0.0,
-          "dur": 60
+          "dur": 76
         },
         {
           "clip": "IMG_8688",
@@ -27,27 +27,34 @@
       "id": "S2_question",
       "type": "footage",
       "clip": "IMG_8788",
-      "from": 80,
-      "dur": 67,
-      "srcStart": 0.0
+      "from": 96,
+      "dur": 71,
+      "srcStart": 0.0,
+      "rate": 0.94
     },
     {
       "id": "S3_intro",
       "type": "card",
-      "from": 147,
-      "dur": 75
+      "from": 167,
+      "dur": 93
     },
     {
       "id": "S4_point01",
       "type": "card",
-      "from": 222,
-      "dur": 130
+      "from": 260,
+      "dur": 164,
+      "steps": {
+        "len": 35,
+        "height": 61,
+        "plan": 112,
+        "kitchen": 132
+      }
     },
     {
       "id": "S5_design",
       "type": "montage",
-      "from": 352,
-      "dur": 204,
+      "from": 424,
+      "dur": 179,
       "cuts": [
         {
           "clip": "DJI_0924",
@@ -75,14 +82,9 @@
           "clip": "IMG_5398",
           "srcStart": 3.2,
           "dur": 24
-        },
-        {
-          "clip": "DJI_0914",
-          "srcStart": 4.0,
-          "dur": 24
         }
       ],
-      "gridFrom": 120,
+      "gridFrom": 96,
       "grid": [
         {
           "clip": "DJI_0924",
@@ -121,53 +123,67 @@
       "id": "S6_why",
       "type": "footage",
       "clip": "IMG_8777",
-      "from": 556,
-      "dur": 81,
-      "srcStart": 0.0
+      "from": 603,
+      "dur": 102,
+      "srcStart": 0.0,
+      "rate": 0.79
     },
     {
       "id": "S7_bridge",
       "type": "footage",
       "clip": "IMG_8683",
-      "from": 637,
-      "dur": 115,
-      "srcStart": 0.4
+      "from": 705,
+      "dur": 152,
+      "srcStart": 0.0,
+      "rate": 0.855
     },
     {
       "id": "S8_takeaway",
       "type": "card",
-      "from": 752,
-      "dur": 80
+      "from": 857,
+      "dur": 64
     },
     {
       "id": "S9_endcard",
       "type": "card",
       "bgClip": "IMG_8784",
-      "from": 832,
-      "dur": 150
+      "from": 921,
+      "dur": 307,
+      "bgRate": 0.145,
+      "reveal": {
+        "date": 27,
+        "time": 40,
+        "venue": 66,
+        "cta": 167
+      }
     }
   ],
   "cues": {
     "sweep": [
-      147,
-      222,
-      752,
-      832
+      167,
+      260,
+      857,
+      921
     ],
     "crash": [
-      147,
-      352,
-      832
+      167,
+      424,
+      921
     ],
     "breakdown": {
-      "start": 752,
-      "end": 832
+      "start": 857,
+      "end": 921
     },
-    "drop": 832
+    "drop": 921
   },
   "music": {
-    "bpm": 125,
-    "gridOriginFrame": 352,
-    "_note": "beat = 12 frames; S5 quick cuts every 2 beats; drop lands on bar boundary at S9 (frame 832)"
+    "bpm": 120.724,
+    "gridOriginFrame": 424,
+    "_note": "40 beats between S5 start (424) and the drop on S9 (921); ducked under VO"
+  },
+  "vo": {
+    "file": "audio/vo/vo_elevenlabs_luqman.mp3",
+    "offsetFrames": 5,
+    "_note": "Line starts estimated from pauses (no transcription available): L1 0.05, L2 3.73, L3 6.58, L4 10.30, L5 16.83, L6 23.99, L7 28.08, L8 34.17, L9 36.71, end 47.93 s (VO time). Scene cuts = line start + offset - 2 frames."
   }
 }

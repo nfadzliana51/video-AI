@@ -8,7 +8,7 @@ import {Cam, CardBG, Footage, LogoRow, PointLabel, Sweep, T, usePop, useIn, EASE
 const seg = (id: string) => {
   const s = tl.segments.find((x) => x.id === id);
   if (!s) throw new Error('Missing segment ' + id);
-  return s as {id: string; from: number; dur: number; clip?: string; srcStart?: number; bgClip?: string};
+  return s as {id: string; from: number; dur: number; clip?: string; srcStart?: number; rate?: number; bgClip?: string; bgRate?: number};
 };
 
 /* Text block on a dark bar, so it stays readable over bright expo ceilings/walls. */
@@ -79,7 +79,7 @@ const S2: React.FC = () => {
           {f: 20, s: 1.25, ax: 420, ay: 1000},
         ]}
       >
-        <Footage clip={s.clip!} srcStart={s.srcStart!} />
+        <Footage clip={s.clip!} srcStart={s.srcStart!} rate={s.rate ?? 1} />
       </Cam>
       <div
         style={{
@@ -184,7 +184,8 @@ const S3: React.FC = () => {
 
 /* ---------------- S4 POINT 01 — illustrative diagrams: wall elevation -> floor plan ---------------- */
 // v05: no window / sink / plug details (per client); floor plan shown as the alternative.
-const STEP = {len: 20, height: 48, plan: 74, kitchen: 94};
+// step frames follow the VO (timeline.json S4_point01.steps)
+const STEP = (tl.segments.find((x) => x.id === 'S4_point01') as unknown as {steps: {len: number; height: number; plan: number; kitchen: number}}).steps;
 
 const draw = (p: number) => ({strokeDasharray: 1, strokeDashoffset: 1 - p});
 
@@ -525,7 +526,7 @@ const S6: React.FC = () => {
   return (
     <AbsoluteFill>
       <Cam kf={[{f: 0, s: 1, ax: 640, ay: 760}, {f: 22, s: 1.12, ax: 640, ay: 760}]}>
-        <Footage clip={s.clip!} srcStart={s.srcStart!} />
+        <Footage clip={s.clip!} srcStart={s.srcStart!} rate={s.rate ?? 1} />
       </Cam>
       <PointLabel n="?" title="KENAPA PERLU BAWA?" sub="Senang terangkan ruang & citarasa anda" at={8} subAt={18} top={1300} />
     </AbsoluteFill>
@@ -538,7 +539,7 @@ const S7: React.FC = () => {
   const p = usePop(7);
   return (
     <AbsoluteFill>
-      <Footage clip={s.clip!} srcStart={s.srcStart!} />
+      <Footage clip={s.clip!} srcStart={s.srcStart!} rate={s.rate ?? 1} />
       <div
         style={{
           position: 'absolute',
@@ -610,11 +611,12 @@ const Info: React.FC<{at: number; children: React.ReactNode}> = ({at, children})
 const S9: React.FC = () => {
   const s = seg('S9_endcard');
   const lp = usePop(2);
-  const cta = usePop(56);
+  const rv = (s as unknown as {reveal: {date: number; time: number; venue: number; cta: number}}).reveal;
+  const cta = usePop(rv.cta);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{transform: 'scale(1.12)'}}>
-        <Footage clip={s.bgClip!} srcStart={0} rate={0.27} style={{filter: 'blur(26px) brightness(0.32) saturate(0.7)'}} />
+        <Footage clip={s.bgClip!} srcStart={0} rate={s.bgRate ?? 0.27} style={{filter: 'blur(26px) brightness(0.32) saturate(0.7)'}} />
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'rgba(14,15,17,0.35)'}} />
       <AbsoluteFill style={{alignItems: 'center', textAlign: 'center'}}>
@@ -622,7 +624,7 @@ const S9: React.FC = () => {
           <LogoRow bheWidth={380} gap={44} />
         </div>
         <div style={{marginTop: 90}}>
-          <Info at={14}>
+          <Info at={rv.date}>
             <T size={74} color={C.yellow}>
               18–20 DISEMBER 2026
             </T>
@@ -630,10 +632,10 @@ const S9: React.FC = () => {
               Jumaat – Ahad
             </T>
           </Info>
-          <Info at={26}>
+          <Info at={rv.time}>
             <T size={64}>11 PAGI – 9 MALAM</T>
           </Info>
-          <Info at={38}>
+          <Info at={rv.venue}>
             <T size={48} weight={800}>
               Setia City Convention Centre
             </T>
