@@ -1,30 +1,31 @@
 # BIG HOME EXPO — VGC-FT01 (Edit Footage · Fast Track)
 
-Status: **PREVIEW v08 — menunggu kelulusan. Belum final export.** (v01–v07 disimpan untuk perbandingan)
+Status: **PREVIEW v09 — menunggu kelulusan. Belum final export.** (v01–v08 disimpan untuk perbandingan)
 
-- Preview: `out/preview_v08.mp4` (1080×1920, 25 fps, 49.12 s, H.264 + AAC)
+- Preview: `out/preview_v09.mp4` (1080×1920, 25 fps, 50.00 s, H.264 + AAC)
 - Objektif: Awareness–Edutainment · Audience: orang yang nak buat kabinet
 - Gaya: Point-by-Point Explainer (hybrid: footage expo + kad/diagram motion)
 - Brand: BIG HOME EXPO + Norhendi Cabinet (logo sebaris) · Booth A57 & A58
-- Audio v08: **VO ElevenLabs yang dibekalkan** (`audio/vo/vo_elevenlabs_luqman.mp3`, 48.1 s, tidak dipotong/dipercepat) + muzik event original (≈120.7 BPM) di-duck ~11 dB di bawah suara. Tiada bunyi footage/SFX.
-- Durasi melebihi sasaran 30–40 s kerana VO sendiri 48.1 s; visual diselaraskan ikut suara.
+- Audio: **VO ElevenLabs yang dibekalkan** (`audio/vo/vo_elevenlabs_luqman.mp3`, 48.1 s, tidak dipotong/dipercepat, mula pada 0.20 s) + muzik event original (≈121.1 BPM) di-duck ~11 dB di bawah suara. Tiada bunyi footage/SFX.
+- v09: setiap babak dan teks disegerakkan dengan **masa perkataan sebenar** (transkripsi Whisper medium yang dijalankan setempat). Durasi melebihi sasaran 30–40 s kerana VO sendiri 48.1 s.
 
-## Flow v08 (timeline output; masa VO dianggar daripada jeda, bukan transkripsi)
+## Flow v09 (masa VO = masa perkataan sebenar + 0.20 s)
 
-| Output | Babak | Sumber (timecode asal) | VO (anggaran) | Teks atas skrin |
+| Output (s) | Babak | Sumber (timecode asal) | VO bermula | Teks atas skrin |
 |---|---|---|---|---|
-| 0.00–3.84 | Hook | IMG_8757 0.00–3.04 → IMG_8688 0.00–0.80 | Nak buat kabinet… | NAK BUAT KABINET? |
-| 3.84–6.68 | Persoalan | IMG_8788 0.00–2.67 (0.94×) | Tapi pening… | Tapi pening nak mula dari mana? |
-| 6.68–10.40 | Penerangan | Kad motion | Senang je. Sebelum datang expo… | Pastikan bawa ini: 01 · 02 (EXTRA) |
-| 10.40–16.96 | Point 01 | Diagram ilustrasi → pelan lantai | Pertama, ukuran ruang… floor plan | Panjang dinding → Tinggi siling → Atau bawa floor plan rumah |
-| 16.96–20.80 | Point 02 quick-cut (4 × 0.96 s) | DJI_0924 0.5 · IMG_7562 1.0 · IMG_8748 1.0 (skrin TV dikaburkan) · IMG_5398 3.2 | Kedua, ni extra… | 02 Design yang anda minat (EXTRA) |
-| 20.80–24.12 | Point 02 moodboard | DJI_0924 · IMG_7562 · IMG_5398 · DJI_0914 | Gambar dari Instagram… | + Gambar atau screenshot pun boleh |
-| 24.12–28.20 | Kenapa | IMG_8777 0.00–3.22 (0.79×) | Kenapa? Sebab… | Kenapa perlu bawa? |
-| 28.20–34.28 | Jambatan | IMG_8683 0.00–5.20 (0.855×) | Jadi, bawa semua ni ke Norhendi Cabinet, Booth A57 dan A58 | Logo sebaris · BOOTH A57 & A58 |
-| 34.28–36.84 | Takeaway | Kad motion (muzik breakdown + riser) | Datang bersedia… | Datang bersedia, bincang lebih yakin. |
-| 36.84–49.12 | Info event + CTA (drop muzik) | Latar IMG_8784 kabur | Jumpa kami di BIG HOME EXPO… | Tarikh · masa · tempat · BOOTH A57 & A58 |
+| 0.00–3.84 | Hook | IMG_8757 0.00–3.04 → IMG_8688 0.00–0.80 | "Nak buat kabinet…" 0.20 | NAK BUAT KABINET? |
+| 3.84–6.64 | Persoalan | IMG_8788 0.00–2.63 (0.94×) | "Tapi pening…" 3.96 | Tapi pening nak mula dari mana? |
+| 6.64–11.00 | Penerangan | Kad motion | "Senang je…" 6.75 · "bawa dua benda ni" 9.40 | Pastikan bawa ini: 01 · 02 (EXTRA) |
+| 11.00–17.52 | Point 01 | Diagram ilustrasi → pelan lantai | "Pertama…" 11.13 · "Panjang dinding" 12.88 · "tinggi ceiling" 14.02 · "Atau… floor plan" 14.88 | Panjang dinding → Tinggi siling → Atau bawa floor plan rumah |
+| 17.52–20.52 | Point 02 quick-cut (3 × 1.0 s) | DJI_0924 0.5 · IMG_7562 1.0 · IMG_8748 1.0 (skrin TV dikaburkan) | "Kedua, ni extra…" 17.65 | 02 Design yang anda minat (EXTRA) |
+| 20.52–24.04 | Point 02 moodboard | DJI_0924 · IMG_7562 · IMG_5398 · DJI_0914 | "Gambar dari Instagram…" 20.72 | + Gambar atau screenshot pun boleh |
+| 24.04–28.04 | Kenapa | IMG_8777 0.00–3.16 (0.79×) | "Kenapa?" 24.17 · "Sebab…" 24.96 | Kenapa perlu bawa? + sebab |
+| 28.04–33.28 | Jambatan (a) | IMG_8683 0.00–5.24 | "Jadi, bawa semua ni ke Norhendi Cabinet di BIG HOME EXPO…" 28.17 | Bawa semua ni ke → logo sebaris (29.8) |
+| 33.28–36.76 | Jambatan (b) | IMG_8757 2.95–6.19 (0.93×) | "Booth A57 dan A58" 34.16 | BOOTH A57 & A58 (34.1) |
+| 36.76–39.32 | Takeaway | Kad motion (muzik breakdown + riser) | "Datang bersedia…" 36.89 · "bincang…" 38.12 | Datang bersedia, bincang lebih yakin. |
+| 39.32–50.00 | Info event + CTA (drop muzik) | Latar IMG_8784 kabur | "Jumpa kami…" 39.45 · "18 hingga 20…" 41.44 · "dari pukul 11…" 43.38 · "di Ballroom…" 45.66 · tamat 48.17 | Logo → tarikh (41.4) → masa (43.4) → tempat (45.6) → BOOTH A57 & A58 (47.5) |
 
-Tidak digunakan dalam v08: IMG_8682, IMG_1251, IMG_1258, IMG_1567, IMG_1575, IMG_1589, IMG_8783, IMG_8785, IMG_8787 (IMG_8784 hanya latar kabur kad akhir; DJI_0914 hanya dalam moodboard).
+Tidak digunakan dalam v09: IMG_8682, IMG_1251, IMG_1258, IMG_1567, IMG_1575, IMG_1589, IMG_8783, IMG_8785, IMG_8787 (IMG_8784 hanya latar kabur kad akhir; IMG_5398 dan DJI_0914 hanya dalam moodboard).
 
 ## Struktur projek
 

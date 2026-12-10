@@ -8,7 +8,7 @@ import {Cam, CardBG, Footage, LogoRow, PointLabel, Sweep, T, usePop, useIn, EASE
 const seg = (id: string) => {
   const s = tl.segments.find((x) => x.id === id);
   if (!s) throw new Error('Missing segment ' + id);
-  return s as {id: string; from: number; dur: number; clip?: string; srcStart?: number; rate?: number; bgClip?: string; bgRate?: number};
+  return s as {id: string; from: number; dur: number; at?: Record<string, number>; subAt?: number; clip?: string; srcStart?: number; rate?: number; bgClip?: string; bgRate?: number};
 };
 
 /* Text block on a dark bar, so it stays readable over bright expo ceilings/walls. */
@@ -158,8 +158,9 @@ const Row: React.FC<{n: string; label: string; at: number; extra?: boolean}> = (
 };
 
 const S3: React.FC = () => {
-  const k = useIn(3, 8);
-  const h = usePop(7);
+  const at = seg('S3_intro').at!;
+  const k = useIn(at.head, 8);
+  const h = usePop(at.big);
   return (
     <AbsoluteFill>
       <CardBG glowY={30} />
@@ -174,8 +175,8 @@ const S3: React.FC = () => {
           </T>
         </div>
         <div style={{marginTop: 90}}>
-          <Row n="01" label="Ukuran ruang / floor plan" at={15} />
-          <Row n="02" label="Design yang anda minat" at={27} extra />
+          <Row n="01" label="Ukuran ruang / floor plan" at={at.row1} />
+          <Row n="02" label="Design yang anda minat" at={at.row2} extra />
         </div>
       </div>
     </AbsoluteFill>
@@ -528,18 +529,29 @@ const S6: React.FC = () => {
       <Cam kf={[{f: 0, s: 1, ax: 640, ay: 760}, {f: 22, s: 1.12, ax: 640, ay: 760}]}>
         <Footage clip={s.clip!} srcStart={s.srcStart!} rate={s.rate ?? 1} />
       </Cam>
-      <PointLabel n="?" title="KENAPA PERLU BAWA?" sub="Senang terangkan ruang & citarasa anda" at={8} subAt={18} top={1300} />
+      <PointLabel n="?" title="KENAPA PERLU BAWA?" sub="Senang terangkan ruang & citarasa anda" at={8} subAt={s.subAt ?? 18} top={1300} />
     </AbsoluteFill>
   );
 };
 
 /* ---------------- S7 BRIDGE ---------------- */
 const S7: React.FC = () => {
-  const s = seg('S7_bridge');
-  const p = usePop(7);
+  const s = seg('S7_bridge') as unknown as {at: {title: number; logos: number; booth: number}; cuts: (Cut & {rate?: number})[]};
+  const p = usePop(s.at.title);
+  const lg = usePop(s.at.logos);
+  const bo = usePop(s.at.booth);
+  let acc = 0;
   return (
     <AbsoluteFill>
-      <Footage clip={s.clip!} srcStart={s.srcStart!} rate={s.rate ?? 1} />
+      {s.cuts.map((c) => {
+        const from = acc;
+        acc += c.dur;
+        return (
+          <Sequence key={from} from={from} durationInFrames={c.dur}>
+            <Footage clip={c.clip} srcStart={c.srcStart} rate={c.rate ?? 1} />
+          </Sequence>
+        );
+      })}
       <div
         style={{
           position: 'absolute',
@@ -553,8 +565,8 @@ const S7: React.FC = () => {
           <T size={56} weight={800}>
             Bawa semua ni ke
           </T>
-          <LogoRow bheWidth={340} gap={34} style={{marginTop: 20}} />
-          <div style={{marginTop: 18}}>
+          <LogoRow bheWidth={340} gap={34} style={{marginTop: 20, opacity: Math.min(1, lg * 1.4), transform: `translateY(${(1 - lg) * 24}px)`}} />
+          <div style={{marginTop: 18, opacity: Math.min(1, bo * 1.4), transform: `scale(${0.85 + 0.15 * bo})`, transformOrigin: 'left center'}}>
             <span
               style={{
                 display: 'inline-block',
@@ -576,8 +588,9 @@ const S7: React.FC = () => {
 
 /* ---------------- S8 TAKEAWAY ---------------- */
 const S8: React.FC = () => {
-  const a = usePop(6);
-  const b = usePop(16);
+  const at = seg('S8_takeaway').at!;
+  const a = usePop(at.a);
+  const b = usePop(at.b);
   return (
     <AbsoluteFill>
       <CardBG glowY={46} />

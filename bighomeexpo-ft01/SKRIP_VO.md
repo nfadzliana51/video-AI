@@ -1,6 +1,25 @@
-# Skrip VO — BIG HOME EXPO × Norhendi Cabinet (ikut preview v07)
+# Skrip VO — BIG HOME EXPO × Norhendi Cabinet
 
-Status: **VO dah diterima** (ElevenLabs, 48.1 s) dan dimasukkan dalam preview v08. Masa dalam jadual di bawah ialah untuk v07 (sebelum VO); masa sebenar v08 ada dalam README.
+Status: **VO dah diterima** (ElevenLabs, 48.1 s) dan dimasukkan dalam preview v09, disegerakkan ikut masa perkataan sebenar.
+
+## Teks VO sebenar (daripada transkripsi rakaman)
+
+Rakaman berbeza sedikit daripada draf asal: ia sebut "tinggi ceiling", tambah "di BIG HOME EXPO di Setia City Convention Centre" sebelum booth, dan tambah "dari pukul 11 hingga 9 malam" pada ayat akhir.
+
+> Nak buat kabinet dapur, wardrobe atau kabinet TV, tapi pening, tak tahu nak mula dari mana?
+> Senang je. Sebelum datang expo, bawa dua benda ni.
+> Pertama, ukuran ruang. Panjang dinding dan tinggi ceiling. Atau terus bawa floor plan rumah.
+> Kedua, ni extra. Design yang anda minat. Gambar dari Instagram, Pinterest atau screenshot pun boleh.
+> Kenapa? Sebab lebih senang nak terangkan ruang dan citarasa anda.
+> Jadi, bawa semua ni ke Norhendi Cabinet di BIG HOME EXPO di Setia City Convention Centre, Booth A57 dan A58.
+> Datang bersedia, bincang pun lebih yakin.
+> Jumpa kami di BIG HOME EXPO, 18 hingga 20 Disember, dari pukul 11 hingga 9 malam, di Ballroom Setia City Convention Centre.
+
+Masa setiap babak dalam video ada dalam README (Flow v09).
+
+---
+
+# Draf asal (sebelum rakaman, untuk rujukan — masa ikut v07)
 
 - Durasi video: 39.3 s · Rentak bacaan: santai, ~2.5–3 perkataan/saat
 - Gaya: Awareness–Edutainment (Hook → Persoalan → Penerangan → Contoh → Takeaway → Info event)
