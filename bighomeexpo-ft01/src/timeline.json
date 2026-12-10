@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for timing. Frames @ 25fps. src = source-clip seconds. v09: every scene and text reveal synced to word timestamps from a Whisper transcript of the ElevenLabs VO (VO starts at frame 5). Earlier: v08 VO added; v07 IMG_8777; v06 design clips; v04 Norhendi booth clips; v03 music only, booth A57 & A58.",
+  "_note": "Single source of truth for timing. Frames @ 25fps. src = source-clip seconds. v10: hook gets photo prints of a kitchen, wardrobe and TV cabinet slapped on as the VO names each. v09: every scene and text reveal synced to word timestamps from a Whisper transcript of the ElevenLabs VO (VO starts at frame 5). Earlier: v08 VO added; v07 IMG_8777; v06 design clips; v04 Norhendi booth clips; v03 music only, booth A57 & A58.",
   "fps": 25,
   "width": 1080,
   "height": 1920,
@@ -21,7 +21,34 @@
           "srcStart": 0.0,
           "dur": 20
         }
-      ]
+      ],
+      "photos": [
+        {
+          "src": "photos/dapur.jpg",
+          "label": "DAPUR",
+          "at": 28,
+          "x": 330,
+          "y": 1290,
+          "rot": -7
+        },
+        {
+          "src": "photos/wardrobe.jpg",
+          "label": "WARDROBE",
+          "at": 50,
+          "x": 750,
+          "y": 1270,
+          "rot": 6
+        },
+        {
+          "src": "photos/kabinet_tv.jpg",
+          "label": "KABINET TV",
+          "at": 70,
+          "x": 540,
+          "y": 1440,
+          "rot": -2
+        }
+      ],
+      "_photosNote": "Photos slap on as the VO says 'dapur' (0.98 s), 'wardrobe' (1.88 s), 'kabinet TV' (2.60 s); frame = (t + 0.2) * 25 - 2."
     },
     {
       "id": "S2_question",

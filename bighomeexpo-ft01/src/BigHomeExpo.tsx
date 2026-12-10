@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import './fonts';
 import tl from './timeline.json';
 import {C, SAFE} from './theme';
@@ -28,8 +28,44 @@ const Bar: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = 
 );
 
 /* ---------------- S1 HOOK ---------------- */
+/* Photo print slapped onto the hook as the VO names each cabinet type. */
+type Photo = {src: string; label: string; at: number; x: number; y: number; rot: number};
+const Slap: React.FC<{p: Photo}> = ({p}) => {
+  const f = useCurrentFrame() - p.at;
+  if (f < 0) return null;
+  const W = 440;
+  const H = (W * 4) / 3;
+  // fast drop from above the frame onto the "table", tiny overshoot, then still
+  const sc = interpolate(f, [0, 4, 7], [1.55, 0.96, 1], {extrapolateRight: 'clamp', easing: EASE});
+  const rot = interpolate(f, [0, 5], [p.rot + 9, p.rot], {extrapolateRight: 'clamp', easing: EASE});
+  const op = interpolate(f, [0, 2], [0, 1], {extrapolateRight: 'clamp'});
+  const sh = interpolate(f, [0, 5], [70, 26], {extrapolateRight: 'clamp'});
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: p.x - W / 2 - 14,
+        top: p.y - H / 2 - 14,
+        padding: 14,
+        background: '#fff',
+        borderRadius: 10,
+        opacity: op,
+        transform: `rotate(${rot}deg) scale(${sc})`,
+        boxShadow: `0 ${sh / 2}px ${sh}px rgba(0,0,0,0.45)`,
+      }}
+    >
+      <Img src={staticFile(p.src)} style={{width: W, height: H, objectFit: 'cover', display: 'block', borderRadius: 4}} />
+      <div style={{position: 'absolute', left: 30, top: 30, background: C.yellow, borderRadius: 10, padding: '6px 16px'}}>
+        <T size={38} color={C.ink}>
+          {p.label}
+        </T>
+      </div>
+    </div>
+  );
+};
+
 const S1: React.FC = () => {
-  const {cuts} = seg('S1_hook') as unknown as {cuts: {clip: string; srcStart: number; dur: number}[]};
+  const {cuts, photos} = seg('S1_hook') as unknown as {cuts: {clip: string; srcStart: number; dur: number}[]; photos: Photo[]};
   const p = usePop(6);
   return (
     <AbsoluteFill>
@@ -61,6 +97,9 @@ const S1: React.FC = () => {
           </T>
         </Bar>
       </div>
+      {photos.map((ph) => (
+        <Slap key={ph.src} p={ph} />
+      ))}
     </AbsoluteFill>
   );
 };

@@ -1,19 +1,19 @@
 # BIG HOME EXPO — VGC-FT01 (Edit Footage · Fast Track)
 
-Status: **PREVIEW v09 — menunggu kelulusan. Belum final export.** (v01–v08 disimpan untuk perbandingan)
+Status: **PREVIEW v10 — menunggu kelulusan. Belum final export.** (v01–v09 disimpan untuk perbandingan)
 
-- Preview: `out/preview_v09.mp4` (1080×1920, 25 fps, 50.00 s, H.264 + AAC)
+- Preview: `out/preview_v10.mp4` (1080×1920, 25 fps, 50.00 s, H.264 + AAC)
 - Objektif: Awareness–Edutainment · Audience: orang yang nak buat kabinet
 - Gaya: Point-by-Point Explainer (hybrid: footage expo + kad/diagram motion)
 - Brand: BIG HOME EXPO + Norhendi Cabinet (logo sebaris) · Booth A57 & A58
 - Audio: **VO ElevenLabs yang dibekalkan** (`audio/vo/vo_elevenlabs_luqman.mp3`, 48.1 s, tidak dipotong/dipercepat, mula pada 0.20 s) + muzik event original (≈121.1 BPM) di-duck ~11 dB di bawah suara. Tiada bunyi footage/SFX.
 - v09: setiap babak dan teks disegerakkan dengan **masa perkataan sebenar** (transkripsi Whisper medium yang dijalankan setempat). Durasi melebihi sasaran 30–40 s kerana VO sendiri 48.1 s.
 
-## Flow v09 (masa VO = masa perkataan sebenar + 0.20 s)
+## Flow v10 (masa VO = masa perkataan sebenar + 0.20 s)
 
 | Output (s) | Babak | Sumber (timecode asal) | VO bermula | Teks atas skrin |
 |---|---|---|---|---|
-| 0.00–3.84 | Hook | IMG_8757 0.00–3.04 → IMG_8688 0.00–0.80 | "Nak buat kabinet…" 0.20 | NAK BUAT KABINET? |
+| 0.00–3.84 | Hook | IMG_8757 0.00–3.04 → IMG_8688 0.00–0.80 + gambar `public/photos/` (dapur, wardrobe, kabinet TV) ditepek ikut perkataan | "Nak buat kabinet dapur (1.18), wardrobe (2.08) atau kabinet TV (2.80)…" | NAK BUAT KABINET? + label DAPUR / WARDROBE / KABINET TV |
 | 3.84–6.64 | Persoalan | IMG_8788 0.00–2.63 (0.94×) | "Tapi pening…" 3.96 | Tapi pening nak mula dari mana? |
 | 6.64–11.00 | Penerangan | Kad motion | "Senang je…" 6.75 · "bawa dua benda ni" 9.40 | Pastikan bawa ini: 01 · 02 (EXTRA) |
 | 11.00–17.52 | Point 01 | Diagram ilustrasi → pelan lantai | "Pertama…" 11.13 · "Panjang dinding" 12.88 · "tinggi ceiling" 14.02 · "Atau… floor plan" 14.88 | Panjang dinding → Tinggi siling → Atau bawa floor plan rumah |
